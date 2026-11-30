@@ -4,7 +4,10 @@ set -eu
 
 BASE=/lab/suricata_final
 rm -rf "$BASE"
-for d in cu7_base cu7_sweep cu7_tunnel cu8_syn cu10_tls12_insecure cu10_tls12_secure; do
+for d in cu2_base cu2_tunnel cu2_burst \
+         cu6_base cu6_dns cu6_ntp cu6_ssdp \
+         cu7_base cu7_sweep cu7_tunnel cu8_syn \
+         cu10_tls12_insecure cu10_tls12_secure; do
     mkdir -p "$BASE/$d"
 done
 
@@ -15,6 +18,13 @@ run() {
         -l "$BASE/$d" --runmode single -k none > "$BASE/$d/run.log" 2>&1 || true
 }
 
+run cu2_base /captures/CU2_01_dns_baseline.pcap
+run cu2_tunnel /captures/CU2_02_dns_tunnel.pcap
+run cu2_burst /captures/CU2_03_dns_burst.pcap
+run cu6_base /captures/CU6_01_udp_baseline.pcap
+run cu6_dns /captures/CU6_02_dns_amplification.pcap
+run cu6_ntp /captures/CU6_03_ntp_monlist.pcap
+run cu6_ssdp /captures/CU6_04_ssdp_mssearch.pcap
 run cu7_base /captures/CU7_01_baseline_icmp.pcap
 run cu7_sweep /captures/CU7_02_icmp_sweep.pcap
 run cu7_tunnel /captures/CU7_03_icmp_tunnel.pcap

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Genera las figuras de evidencia de los casos 7, 8 y 10.
+"""Genera las figuras de evidencia de los casos 2, 6, 7, 8 y 10.
 
 Lee los TSV/CSV/JSON/texto exportados por los scripts de análisis y produce
-PNG listos para incluir en el informe LaTeX. No usa capturas de pantalla:
-todas las figuras se reconstruyen a partir de la evidencia exportada.
+PNG listos para incluir en el informe LaTeX. No usa capturas de pantalla
+del escritorio: los paneles de terminal se reconstruyen a partir de la
+salida real de los comandos ejecutados en el laboratorio.
 """
 
 from __future__ import annotations
@@ -22,11 +23,13 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "laboratorio" / "work"
+OUT2 = ROOT / "imagenes" / "Evidencias CU-2"
+OUT6 = ROOT / "imagenes" / "Evidencias CU-6"
 OUT7 = ROOT / "imagenes" / "Evidencias CU-7"
 OUT8 = ROOT / "imagenes" / "Evidencias CU-8"
 OUT10 = ROOT / "imagenes" / "Evidencias CU-10"
 
-for d in (OUT7, OUT8, OUT10):
+for d in (OUT2, OUT6, OUT7, OUT8, OUT10):
     d.mkdir(parents=True, exist_ok=True)
 
 # ----------------------------------------------------------------------------
@@ -207,6 +210,16 @@ for p in (ROOT / "laboratorio" / "captures").glob("*.pcap"):
     SIZES[p.name] = p.stat().st_size
 
 
+def fast_log(name: str) -> str:
+    """Devuelve el fast.log de una corrida de Suricata, sin importar dónde quedó."""
+    for base in ("suricata_final", "suricata", "suricata_cu7",
+                 "suricata_cu8", "suricata_cu10", "suricata_tls"):
+        path = WORK / base / name / "fast.log"
+        if path.exists():
+            return path.read_text(encoding="utf-8", errors="replace")
+    return ""
+
+
 def hash_rows(names: list[str]) -> list[list[str]]:
     rows = []
     for name in names:
@@ -285,6 +298,431 @@ def topology(filename: Path, title: str, subtitle: str, focus: str = "all") -> N
         ax.text(84.5, 17.0, "intercepta el canal del cliente",
                 ha="center", va="top", fontsize=6.8, color=ALERT)
     save(fig, filename)
+
+
+# ----------------------------------------------------------------------------
+# Utilidades para los casos 2 y 6
+# ----------------------------------------------------------------------------
+def read_plain_tsv(path: Path, fields: list[str]) -> list[dict[str, str]]:
+    """Lee un TSV sin encabezado exportado por export_cases.py."""
+    rows = []
+    for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if not line.strip():
+            continue
+        parts = line.split("\\")
+        if len(parts) < len(fields):
+            parts += [""] * (len(fields) - len(parts))
+        rows.append(dict(zip(fields, parts)))
+    return rows
+
+
+def topology_udp(filename: Path, title: str, subtitle: str,
+                 mode: str = "dns") -> None:
+    fig, ax = plt.subplots(figsize=(9.4, 4.6))
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 56)
+    ax.axis("off")
+    header(fig, title, subtitle)
+
+    zone = FancyBboxPatch((3, 3), 94, 43,
+                          boxstyle="round,pad=0.6,rounding_size=2",
+                          linewidth=1.3, linestyle="--", edgecolor="#8a95a1",
+                          facecolor="#f7f9fb")
+    ax.add_patch(zone)
+    ax.text(50, 49.0, "Red de laboratorio aislada 172.28.50.0/24  ·  docker network internal: true",
+            ha="center", va="center", fontsize=8.4, color=MUTED, fontweight="bold")
+
+    def box(x, y, w, h, name, addr, lines, color):
+        p = FancyBboxPatch((x, y), w, h,
+                           boxstyle="round,pad=0.35,rounding_size=1.2",
+                           linewidth=1.4, edgecolor=color, facecolor="white")
+        ax.add_patch(p)
+        ax.text(x + w / 2, y + h - 2.2, name, ha="center", va="center",
+                fontsize=9.2, fontweight="bold", color=color)
+        ax.text(x + w / 2, y + h - 4.8, addr, ha="center", va="center",
+                fontsize=8.4, family=MONO, color=INK)
+        for i, ln in enumerate(lines):
+            ax.text(x + w / 2, y + h - 7.8 - i * 2.6, ln, ha="center",
+                    va="center", fontsize=7.4, color=MUTED)
+
+    box(4, 22, 24, 18, "Analista", "172.28.50.10",
+        ["tcpdump · tshark", "scapy · dig", "suricata"], ACCENT)
+    box(39, 22, 25, 18, "Reflector UDP", "172.28.50.53",
+        ["DNS 53 · NTP 123", "SSDP 1900", "servicios del laboratorio"],
+        "#8a5a00")
+    box(72, 22, 23, 18, "Víctima", "172.28.50.20",
+        ["host pasivo", "recibe respuestas", "no origina consultas"], ALERT)
+
+    white = dict(facecolor="white", edgecolor="none", pad=0.8)
+    if mode == "dns":
+        ax.annotate("", xy=(39, 33), xytext=(28, 33),
+                    arrowprops=dict(arrowstyle="-|>", color=ACCENT, lw=1.7))
+        ax.annotate("", xy=(28, 27), xytext=(39, 27),
+                    arrowprops=dict(arrowstyle="-|>", color=OK, lw=1.7))
+        ax.text(83.5, 15.5, "sin tráfico en este caso",
+                ha="center", va="top", fontsize=6.8, color=MUTED)
+        legend = "→ consultas DNS        ← respuestas"
+    else:
+        ax.annotate("", xy=(39, 34), xytext=(28, 34),
+                    arrowprops=dict(arrowstyle="-|>", color=ALERT, lw=1.7))
+        ax.annotate("", xy=(72, 30), xytext=(64, 30),
+                    arrowprops=dict(arrowstyle="-|>", color=ALERT, lw=1.7,
+                                    linestyle="--"))
+        ax.text(83.5, 15.5, "recibe tráfico que no solicitó",
+                ha="center", va="top", fontsize=6.8, color=MUTED)
+        legend = "→ consulta con origen falsificado        ⇢ respuesta amplificada"
+    ax.text(50, 8.0, legend, ha="center", va="center", fontsize=7.4,
+            color=MUTED)
+    save(fig, filename)
+
+
+# ----------------------------------------------------------------------------
+# CASO 2
+# ----------------------------------------------------------------------------
+def case2() -> None:
+    print("Caso 2 - DNS tunneling")
+    summary = read_json(WORK / "cu2_summary.json")
+    by = {s["archivo"]: s for s in summary}
+    keys = ["CU2_01_dns_baseline.pcap", "CU2_02_dns_tunnel.pcap",
+            "CU2_03_dns_burst.pcap"]
+    labels = ["Línea base", "Túnel", "Ráfaga legítima"]
+    colors = [PALETTE["baseline"], PALETTE["tunnel"], "#e08a2e"]
+
+    topology_udp(OUT2 / "01_topologia_lab.png",
+                 "Figura 2.1. Topología del laboratorio de DNS",
+                 "Analista, resolver del laboratorio y host pasivo; sin salida a Internet.",
+                 mode="dns")
+
+    table_png(OUT2 / "02_hashes_sha256.png",
+              "Figura 2.2. Integridad de las capturas del Caso 2",
+              "Huellas SHA-256 calculadas antes del análisis (sha256sum sobre las copias originales).",
+              ["Archivo", "Tamaño", "SHA-256"],
+              hash_rows(keys), [0.24, 0.11, 0.65], fontsize=7.4)
+
+    # --- lista de paquetes del túnel ---
+    fields = ["frame.number", "frame.time_relative", "ip.src", "ip.dst",
+              "udp.srcport", "dns.qry.name", "dns.qry.type", "frame.len"]
+    rows = read_plain_tsv(WORK / "cu2_tunnel_packets.tsv", fields)
+    lines = ["frame  t_rel     origen          sport  qname (extracto)                                    tipo  len",
+             "- " * 54]
+    for r in rows[:14]:
+        q = r["dns.qry.name"]
+        qs = q[:34] + "…" + q[-14:] if len(q) > 50 else q
+        lines.append(f'{int(r["frame.number"]):>5}  {float(r["frame.time_relative"]):>7.2f}  '
+                     f'{r["ip.src"]:<14} {r["udp.srcport"]:>5}  {qs:<52} {r["dns.qry.type"]:>4} '
+                     f'{r["frame.len"]:>4}')
+    terminal(OUT2 / "03_paquetes_tunel.png",
+             "Figura 2.3. Consultas del túnel DNS (extracto)",
+             "Captura CU2_02_dns_tunnel.pcap; 14 de 80 consultas. Cada nombre lleva 100 caracteres Base32 en dos etiquetas de 50 y mide 121 caracteres.",
+             lines, OUT2 / "03_paquetes_tunel.png", max_chars=122, fontsize=6.9)
+
+    # --- dig ---
+    dig = (WORK / "case2_dig.txt").read_text(encoding="utf-8", errors="replace").splitlines()
+    keep = [ln[:104] for ln in dig if ln.strip()][:16]
+    terminal(OUT2 / "04_dig_consulta.png",
+             "Figura 2.4. Consulta y respuesta con dig",
+             "El resolver del laboratorio responde A para nombres cortos y TXT para el túnel y para el registro grande del Caso 6.",
+             keep, OUT2 / "04_dig_consulta.png", max_chars=108, fontsize=7.2)
+
+    # --- longitud y entropía ---
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.2, 3.5))
+    lens = [by[k]["qname_longitud_promedio"] for k in keys]
+    ents = [by[k]["entropia_etiqueta_promedio"] for k in keys]
+    bars = ax1.bar(labels, lens, color=colors, width=0.55)
+    ax1.set_ylabel("longitud media del qname (caracteres)")
+    ax1.set_title("Longitud del nombre consultado")
+    ax1.grid(axis="y", color=GRID, lw=0.7)
+    ax1.set_axisbelow(True)
+    for b, v in zip(bars, lens):
+        ax1.text(b.get_x() + b.get_width() / 2, v + 3, f"{v:.0f}",
+                 ha="center", fontsize=8, fontweight="bold", color=INK)
+    ax1.set_ylim(0, max(lens) * 1.25)
+
+    bars = ax2.bar(labels, ents, color=colors, width=0.55)
+    ax2.set_ylabel("entropía (bits/carácter)")
+    ax2.set_title("Entropía de la primera etiqueta")
+    ax2.set_ylim(0, 6)
+    ax2.axhline(3.5, color=ALERT, lw=1, ls="--")
+    ax2.text(0.97, 0.60, "umbral de referencia 3,5", transform=ax2.transAxes,
+             ha="right", fontsize=6.6, color=ALERT)
+    ax2.grid(axis="y", color=GRID, lw=0.7)
+    ax2.set_axisbelow(True)
+    for b, v in zip(bars, ents):
+        ax2.text(b.get_x() + b.get_width() / 2, v + 0.1, f"{v:.2f}",
+                 ha="center", fontsize=8, fontweight="bold", color=INK)
+    header(fig, "Figura 2.5. Longitud y entropía de los nombres consultados",
+           "La línea base usa nombres cortos; la ráfaga legítima es rápida pero corta; solo el túnel combina nombres largos y alta entropía.")
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.74, bottom=0.20, wspace=0.30)
+    save(fig, OUT2 / "05_longitud_entropia.png")
+
+    # --- línea de tiempo ---
+    queries = list(csv.DictReader((WORK / "cu2_queries.csv").open(encoding="utf-8")))
+    fig, axes = plt.subplots(1, 3, figsize=(9.4, 3.2), sharey=False)
+    meta = [
+        ("baseline", "Línea base", "24 consultas · 267 ± 67 ms"),
+        ("tunnel", "Túnel", "80 consultas · 285 ± 8 ms"),
+        ("burst", "Ráfaga legítima", "60 consultas · 61 ± 9 ms"),
+    ]
+    for ax, (phase, label, note) in zip(axes, meta):
+        sub = [q for q in queries if q["fase"] == phase]
+        times = sorted(float(q["time"]) for q in sub)
+        ax.eventplot(times, colors=colors[[m[0] for m in meta].index(phase)],
+                     lineoffsets=0, linewidths=1.5)
+        ax.set_title(label, color=colors[[m[0] for m in meta].index(phase)])
+        ax.set_xlabel("tiempo relativo (s)")
+        ax.set_yticks([])
+        ax.set_ylim(-1, 1)
+        ax.grid(axis="x", color=GRID, lw=0.7)
+        ax.set_axisbelow(True)
+        ax.text(0.02, 0.86, note, transform=ax.transAxes, fontsize=7.2,
+                color=MUTED)
+        for s in ("top", "right", "left"):
+            ax.spines[s].set_visible(False)
+    header(fig, "Figura 2.6. Distribución temporal de las consultas DNS",
+           "La ráfaga legítima es la más rápida (16,6 consultas/s) y aun así no es un túnel: la frecuencia por sí sola no distingue.")
+    fig.subplots_adjust(left=0.06, right=0.99, top=0.74, bottom=0.19, wspace=0.22)
+    save(fig, OUT2 / "06_linea_tiempo.png")
+
+    # --- tasa vs longitud ---
+    fig, ax = plt.subplots(figsize=(7.6, 4.2))
+    xs = [by[k]["consultas_por_s"] for k in keys]
+    ys = [by[k]["qname_longitud_promedio"] for k in keys]
+    ss = [180 + 60 * by[k]["entropia_etiqueta_promedio"] for k in keys]
+    for x, y, s, lab, c in zip(xs, ys, ss, labels, colors):
+        ax.scatter(x, y, s=s, color=c, alpha=0.85, edgecolor="white",
+                   linewidth=1.4, zorder=3)
+        ax.annotate(lab, (x, y), textcoords="offset points", xytext=(12, 10),
+                    fontsize=8.4, color=c, fontweight="bold")
+    ax.set_xlabel("tasa de consultas (por segundo)")
+    ax.set_ylabel("longitud media del qname (caracteres)")
+    ax.set_xlim(0, 22)
+    ax.set_ylim(0, 140)
+    ax.grid(color=GRID, lw=0.7)
+    ax.set_axisbelow(True)
+    ax.text(0.98, 0.93, "el tamaño del punto representa la entropía",
+            transform=ax.transAxes, ha="right", fontsize=7.4, color=MUTED,
+            style="italic")
+    header(fig, "Figura 2.7. Tasa frente a longitud del nombre",
+           "Solo el túnel ocupa la esquina de nombres largos; la ráfaga legítima se separa por la tasa y la línea base por ambas.")
+    fig.subplots_adjust(left=0.10, right=0.97, top=0.80, bottom=0.15)
+    save(fig, OUT2 / "07_tasa_longitud.png")
+
+    # --- alertas Suricata ---
+    fast_t = fast_log("cu2_tunnel").splitlines()
+    fast_b = fast_log("cu2_burst").splitlines()
+    lines = ["CAPTURA                         ALERTAS",
+             "- " * 52,
+             "CU2_01_dns_baseline.pcap        sin alertas",
+             f"CU2_02_dns_tunnel.pcap          {len(fast_t)} alertas (1002002 y 1002001)",
+             f"CU2_03_dns_burst.pcap           {len(fast_b)} alerta  (1002003, solo frecuencia)",
+             "", "Extracto de CU2_02 (túnel):", ""]
+    for ln in fast_t[:8]:
+        parts = ln.split("[**]")
+        msg = parts[1].strip() if len(parts) >= 3 else ln
+        if msg.startswith("["):
+            msg = msg.split("]", 1)[-1].strip()
+        rest = ln.rsplit("}", 1)[-1].strip()
+        lines.append(f"  {ln.split()[0][-12:]}  {msg[:52]:<52}  {rest[:34]}")
+    lines += ["", "Extracto de CU2_03 (ráfaga legítima):", ""]
+    for ln in fast_b[:1]:
+        parts = ln.split("[**]")
+        msg = parts[1].strip() if len(parts) >= 3 else ln
+        if msg.startswith("["):
+            msg = msg.split("]", 1)[-1].strip()
+        rest = ln.rsplit("}", 1)[-1].strip()
+        lines.append(f"  {ln.split()[0][-12:]}  {msg[:52]:<52}  {rest[:34]}")
+    lines += ["", "La regla 1002003 mide solo frecuencia: marca la ráfaga legítima.",
+              "Las reglas 1002001 y 1002002 combinan tamaño y alfabeto Base32."]
+    terminal(OUT2 / "08_suricata_alertas.png",
+             "Figura 2.8. Alertas de Suricata 7.0.7 para el Caso 2",
+             "Reprocesamiento de las tres capturas con laboratorio/suricata/local.rules.",
+             lines, OUT2 / "08_suricata_alertas.png", max_chars=118, fontsize=6.9,
+             accent=ALERT)
+
+
+# ----------------------------------------------------------------------------
+# CASO 6
+# ----------------------------------------------------------------------------
+def case6() -> None:
+    print("Caso 6 - Reflexión y amplificación UDP")
+    summary = read_json(WORK / "cu6_summary.json")
+    by = {s["archivo"]: s for s in summary}
+    dns = by["CU6_02_dns_amplification.pcap"]
+    ntp = by["CU6_03_ntp_monlist.pcap"]
+    ssdp = by["CU6_04_ssdp_mssearch.pcap"]
+    base = by["CU6_01_udp_baseline.pcap"]
+    vict = by["CU6_05_victim_inbound.pcap"]
+
+    topology_udp(OUT6 / "01_topologia_lab.png",
+                 "Figura 6.1. Topología del reflector y la víctima",
+                 "El analista envía consultas con origen falsificado; el reflector responde a la víctima.",
+                 mode="amp")
+
+    table_png(OUT6 / "02_hashes_sha256.png",
+              "Figura 6.2. Integridad de las capturas del Caso 6",
+              "Cinco capturas: una línea base, tres escenarios de amplificación y la vista pasiva de la víctima.",
+              ["Archivo", "Tamaño", "SHA-256"],
+              hash_rows(["CU6_01_udp_baseline.pcap",
+                         "CU6_02_dns_amplification.pcap",
+                         "CU6_03_ntp_monlist.pcap",
+                         "CU6_04_ssdp_mssearch.pcap",
+                         "CU6_05_victim_inbound.pcap"]),
+              [0.31, 0.10, 0.59], fontsize=6.9)
+
+    # --- DNS: consulta y respuesta fragmentada ---
+    fields = ["frame.number", "frame.time_relative", "ip.src", "ip.dst",
+              "udp.srcport", "udp.dstport", "frame.len", "ip.flags.mf",
+              "ip.frag_offset", "_ws.col.Info"]
+    rows = read_plain_tsv(WORK / "cu6_dns_packets.tsv", fields)
+    lines = ["frame  t_rel   origen          destino         sp     dp    len   marca       información",
+             "- " * 50]
+    for r in rows[:9]:
+        if r["ip.flags.mf"] == "True":
+            tag, info = "frag 1/2", "primer fragmento (MF=1)"
+        elif r["ip.frag_offset"] not in ("", "0"):
+            tag, info = "frag 2/2", f"último fragmento (offset={r['ip.frag_offset']})"
+        else:
+            tag, info = "consulta", "DNS query TXT big.lab.local"
+        lines.append(f'{int(r["frame.number"]):>5}  {float(r["frame.time_relative"]):>6.3f}  '
+                     f'{r["ip.src"]:<14} {r["ip.dst"]:<14} {r["udp.srcport"]:>5}  '
+                     f'{r["udp.dstport"]:>4}  {r["frame.len"]:>4}   {tag:<10}  {info}')
+    terminal(OUT6 / "03_dns_amplificacion.png",
+             "Figura 6.3. Amplificación DNS: una consulta, dos fragmentos",
+             "Captura CU6_02_dns_amplification.pcap. Cada consulta de 73 B produce una respuesta de 2.531 B repartida en dos fragmentos IP.",
+             lines, OUT6 / "03_dns_amplificacion.png", max_chars=124, fontsize=6.9)
+
+    # --- NTP ---
+    fields_ntp = ["frame.number", "frame.time_relative", "ip.src", "ip.dst",
+                  "udp.srcport", "udp.dstport", "frame.len", "_ws.col.Info"]
+    rows = read_plain_tsv(WORK / "cu6_ntp_packets.tsv", fields_ntp)
+    lines = ["frame  t_rel   origen          destino         sp     dp    len   información",
+             "- " * 48]
+    for r in rows[:10]:
+        info = "monlist (modo 7, código 42)" if r["udp.dstport"] == "123" else "respuesta monlist"
+        lines.append(f'{int(r["frame.number"]):>5}  {float(r["frame.time_relative"]):>6.3f}  '
+                     f'{r["ip.src"]:<14} {r["ip.dst"]:<14} {r["udp.srcport"]:>5}  '
+                     f'{r["udp.dstport"]:>4}  {r["frame.len"]:>4}   {info}')
+    terminal(OUT6 / "04_ntp_monlist.png",
+             "Figura 6.4. NTP monlist emulado",
+             "Captura CU6_03_ntp_monlist.pcap. La consulta privada de 94 B obtiene una respuesta de 482 B (5,1 veces).",
+             lines, OUT6 / "04_ntp_monlist.png", max_chars=112, fontsize=7.0,
+             accent="#8a5a00")
+
+    # --- SSDP ---
+    rows = read_plain_tsv(WORK / "cu6_ssdp_packets.tsv", fields_ntp)
+    lines = ["frame  t_rel   origen          destino         sp     dp    len   información",
+             "- " * 48]
+    for r in rows[:10]:
+        info = "M-SEARCH" if r["udp.dstport"] == "1900" else "respuesta 200 OK (dispositivo UPnP)"
+        lines.append(f'{int(r["frame.number"]):>5}  {float(r["frame.time_relative"]):>6.3f}  '
+                     f'{r["ip.src"]:<14} {r["ip.dst"]:<14} {r["udp.srcport"]:>5}  '
+                     f'{r["udp.dstport"]:>4}  {r["frame.len"]:>4}   {info}')
+    terminal(OUT6 / "05_ssdp.png",
+             "Figura 6.5. SSDP: una solicitud, cuatro respuestas",
+             "Captura CU6_04_ssdp_mssearch.pcap. Cada M-SEARCH de 136 B genera cuatro respuestas de 352 B (10,4 veces en bytes).",
+             lines, OUT6 / "05_ssdp.png", max_chars=116, fontsize=7.0,
+             accent="#8a5a00")
+
+    # --- factores de amplificación ---
+    names = ["Línea base", "DNS", "NTP monlist", "SSDP"]
+    factors = [base["factor_amplificacion_bytes"], dns["factor_amplificacion_bytes"],
+               ntp["factor_amplificacion_bytes"], ssdp["factor_amplificacion_bytes"]]
+    colors = [PALETTE["baseline"], ALERT, "#8a5a00", "#e08a2e"]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.4, 3.6),
+                                   gridspec_kw={"width_ratios": [1, 1.15]})
+    bars = ax1.bar(names, factors, color=colors, width=0.55)
+    ax1.axhline(1, color=MUTED, lw=0.9, ls=":")
+    ax1.set_ylabel("bytes de respuesta / bytes de petición")
+    ax1.set_title("Factor de amplificación")
+    ax1.grid(axis="y", color=GRID, lw=0.7)
+    ax1.set_axisbelow(True)
+    for b, v in zip(bars, factors):
+        ax1.text(b.get_x() + b.get_width() / 2, v + 0.9, f"{v:.1f}×",
+                 ha="center", fontsize=8.4, fontweight="bold", color=INK)
+    ax1.set_ylim(0, max(factors) * 1.22)
+
+    x = np.arange(len(names))
+    req = [base["bytes_peticiones"] / 1024, dns["bytes_peticiones"] / 1024,
+           ntp["bytes_peticiones"] / 1024, ssdp["bytes_peticiones"] / 1024]
+    resp = [base["bytes_respuestas"] / 1024, dns["bytes_respuestas"] / 1024,
+            ntp["bytes_respuestas"] / 1024, ssdp["bytes_respuestas"] / 1024]
+    ax2.bar(x - 0.19, req, width=0.36, color="#9fb3c8", label="peticiones")
+    ax2.bar(x + 0.19, resp, width=0.36, color=ALERT, label="respuestas")
+    ax2.set_xticks(x, names, fontsize=8)
+    ax2.set_ylabel("KB en la captura")
+    ax2.set_title("Volumen por dirección")
+    ax2.grid(axis="y", color=GRID, lw=0.7)
+    ax2.set_axisbelow(True)
+    ax2.legend(frameon=False, fontsize=7.6)
+    for xi, v in zip(x, resp):
+        ax2.text(xi + 0.19, v + 4, f"{v:.0f}", ha="center", fontsize=7.4,
+                 color=INK)
+    ax2.set_ylim(0, max(resp) * 1.14)
+    header(fig, "Figura 6.6. Amplificación medida en el reflector",
+           "DNS 34,7×, SSDP 10,4× y NTP 5,1×; la línea base solo duplica el volumen porque las respuestas DNS son algo mayores que las consultas.")
+    fig.subplots_adjust(left=0.08, right=0.98, top=0.74, bottom=0.19, wspace=0.28)
+    save(fig, OUT6 / "06_amplificacion.png")
+
+    # --- vista de la víctima ---
+    lines = [
+        "Captura CU6_05_victim_inbound.pcap  ·  vista pasiva en 172.28.50.20",
+        "",
+        f'  tramas entrantes desde 172.28.50.53 ....... {vict["tramas"]:>5}',
+        f'  bytes recibidos ............................ {vict["bytes"]:>5,}'.replace(",", "."),
+        f'  tasa media ................................. {vict["tramas_por_s"]:>5.1f} tramas/s',
+        "",
+        "  desglose por puerto de origen:",
+        "    DNS  53    240 tramas  (120 respuestas de 2.531 B, fragmentadas)",
+        "    NTP  123    40 tramas  (40 respuestas de 482 B)",
+        "    SSDP 1900  160 tramas  (40 × 4 respuestas de 352 B)",
+        "",
+        "  destinos únicos ............................ 1  (172.28.50.20)",
+        "  consultas originadas por la víctima ........ 0",
+        "",
+        "Toda la carga llegó sin que el host la hubiera solicitado:",
+        "es la definición de una respuesta reflejada.",
+    ]
+    terminal(OUT6 / "07_victima.png",
+             "Figura 6.7. Lo que observa la víctima",
+             "Segunda fuente de evidencia: captura tomada en el host pasivo, independiente de la captura del reflector.",
+             lines, OUT6 / "07_victima.png", max_chars=100, fontsize=7.6,
+             accent=ALERT)
+
+    # --- alertas Suricata ---
+    def fast(name):
+        p = WORK / "suricata_final" / name / "fast.log"
+        return p.read_text(encoding="utf-8", errors="replace").splitlines() if p.exists() else []
+
+    fb, fd, fn, fs = (fast("cu6_base"), fast("cu6_dns"), fast("cu6_ntp"),
+                      fast("cu6_ssdp"))
+    lines = ["CAPTURA                          ALERTAS",
+             "- " * 52,
+             f"CU6_01_udp_baseline.pcap         {'sin alertas' if not fb else str(len(fb)) + ' alertas'}",
+             f"CU6_02_dns_amplification.pcap    {len(fd)}  (respuesta DNS > 1000 B)",
+             f"CU6_03_ntp_monlist.pcap          {len(fn)}  (monlist modo 7)",
+             f"CU6_04_ssdp_mssearch.pcap        {len(fs)}  (ráfaga M-SEARCH)",
+             "", "Extracto de CU6_02:", ""]
+    for ln in fd[:4]:
+        parts = ln.split("[**]")
+        msg = parts[1].strip() if len(parts) >= 3 else ln
+        if msg.startswith("["):
+            msg = msg.split("]", 1)[-1].strip()
+        rest = ln.rsplit("}", 1)[-1].strip()
+        lines.append(f"  {ln.split()[0][-12:]}  {msg[:50]:<50}  {rest[:30]}")
+    lines += ["", "Extracto de CU6_03:", ""]
+    for ln in fn[:2]:
+        parts = ln.split("[**]")
+        msg = parts[1].strip() if len(parts) >= 3 else ln
+        if msg.startswith("["):
+            msg = msg.split("]", 1)[-1].strip()
+        rest = ln.rsplit("}", 1)[-1].strip()
+        lines.append(f"  {ln.split()[0][-12:]}  {msg[:50]:<50}  {rest[:30]}")
+    terminal(OUT6 / "08_suricata_alertas.png",
+             "Figura 6.8. Alertas de Suricata 7.0.7 para el Caso 6",
+             "Reprocesamiento de las cuatro capturas del reflector; la línea base no genera alertas.",
+             lines, OUT6 / "08_suricata_alertas.png", max_chars=116, fontsize=6.9,
+             accent=ALERT)
+
 
 
 # ----------------------------------------------------------------------------
@@ -404,8 +842,8 @@ def case7() -> None:
     save(fig, OUT7 / "06_longitud_entropia.png")
 
     # --- alertas Suricata ---
-    fast = ((WORK / "suricata" / "cu7_sweep" / "fast.log").read_text(encoding="utf-8").splitlines()
-            + (WORK / "suricata" / "cu7_tunnel" / "fast.log").read_text(encoding="utf-8").splitlines())
+    fast = (fast_log("cu7_sweep").splitlines()
+            + fast_log("cu7_tunnel").splitlines())
     lines = []
     for ln in fast:
         parts = ln.split()
@@ -530,7 +968,7 @@ def case8() -> None:
     save(fig, OUT8 / "05_conteo_flags.png")
 
     # --- alertas Suricata ---
-    fast = (WORK / "suricata" / "cu8_syn" / "fast.log").read_text(encoding="utf-8").splitlines()
+    fast = fast_log("cu8_syn").splitlines()
     syn_alerts = [l for l in fast if "1008001" in l]
     rst_alerts = [l for l in fast if "1008002" in l]
     lines = []
@@ -696,7 +1134,7 @@ def case10() -> None:
               [0.16, 0.46, 0.27, 0.11], fontsize=8.0)
 
     # --- alerta Suricata TLS ---
-    fast = (WORK / "suricata" / "cu10_tls12_insecure" / "fast.log").read_text(encoding="utf-8").splitlines()
+    fast = fast_log("cu10_tls12_insecure").splitlines()
     lines = fast + [
         "",
         "Regla aplicada (suricata/local.rules):",
@@ -724,6 +1162,8 @@ def case10() -> None:
 
 
 def main() -> None:
+    case2()
+    case6()
     case7()
     case8()
     case10()

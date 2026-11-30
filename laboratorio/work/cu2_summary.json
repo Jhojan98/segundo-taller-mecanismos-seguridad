@@ -1,0 +1,76 @@
+[
+  {
+    "archivo": "CU2_01_dns_baseline.pcap",
+    "fase": "Resolución DNS legítima",
+    "consultas": 24,
+    "respuestas": 24,
+    "consultas_unicas": 4,
+    "ratio_unicas": 0.167,
+    "tipos": {
+      "A": 19,
+      "AAAA": 3,
+      "TXT": 2
+    },
+    "qname_longitud_promedio": 14.1,
+    "qname_longitud_max": 16,
+    "etiquetas_max": 3,
+    "etiqueta_izquierda_longitud_promedio": 4.1,
+    "entropia_etiqueta_promedio": 1.564,
+    "entropia_subdominio_promedio": 1.564,
+    "duracion_s": 6.133,
+    "consultas_por_s": 3.91,
+    "intervalo_promedio_ms": 266.7,
+    "intervalo_desviacion_ms": 66.7,
+    "bytes_consulta_promedio": 74.1,
+    "bytes_respuesta_promedio": 88.7,
+    "origenes_unicos": 1
+  },
+  {
+    "archivo": "CU2_02_dns_tunnel.pcap",
+    "fase": "Túnel DNS didáctico",
+    "consultas": 80,
+    "respuestas": 80,
+    "consultas_unicas": 80,
+    "ratio_unicas": 1.0,
+    "tipos": {
+      "TXT": 80
+    },
+    "qname_longitud_promedio": 121.0,
+    "qname_longitud_max": 121,
+    "etiquetas_max": 6,
+    "etiqueta_izquierda_longitud_promedio": 50.0,
+    "entropia_etiqueta_promedio": 4.491,
+    "entropia_subdominio_promedio": 5.006,
+    "duracion_s": 22.527,
+    "consultas_por_s": 3.55,
+    "intervalo_promedio_ms": 285.2,
+    "intervalo_desviacion_ms": 8.3,
+    "bytes_consulta_promedio": 181.0,
+    "bytes_respuesta_promedio": 201.0,
+    "origenes_unicos": 1
+  },
+  {
+    "archivo": "CU2_03_dns_burst.pcap",
+    "fase": "Ráfaga legítima de nombres cortos",
+    "consultas": 60,
+    "respuestas": 60,
+    "consultas_unicas": 60,
+    "ratio_unicas": 1.0,
+    "tipos": {
+      "A": 60
+    },
+    "qname_longitud_promedio": 17.0,
+    "qname_longitud_max": 17,
+    "etiquetas_max": 3,
+    "etiqueta_izquierda_longitud_promedio": 7.0,
+    "entropia_etiqueta_promedio": 2.712,
+    "entropia_subdominio_promedio": 2.712,
+    "duracion_s": 3.613,
+    "consultas_por_s": 16.61,
+    "intervalo_promedio_ms": 61.2,
+    "intervalo_desviacion_ms": 8.7,
+    "bytes_consulta_promedio": 77.0,
+    "bytes_respuesta_promedio": 77.0,
+    "origenes_unicos": 1
+  }
+]

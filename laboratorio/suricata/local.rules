@@ -1,4 +1,4 @@
-# Reglas Suricata del laboratorio (Casos 7, 8 y 10).
+# Reglas Suricata del laboratorio (Casos 2, 6, 7, 8 y 10).
 # Se validan contra las PCAP; no se activan bloqueos en producción.
 
 # --- Caso 7: ICMP ---
@@ -15,3 +15,19 @@ alert tcp any any -> any 5280 (msg:"CU10 BOSH XMPP sobre HTTP sin cifrar"; flow:
 
 # --- Caso 4 / 9: ráfaga de SYN hacia el servidor web (umbral inicial a CALIBRAR con CU4_01 y CU4_02) ---
 alert tcp any any -> 172.28.50.20 80 (msg:"CU4 rafaga de SYN hacia el servidor web (posible SYN flood)"; flags:S; threshold: type threshold, track by_dst, count 200, seconds 5; classtype:attempted-dos; sid:1004001; rev:1;)
+
+# --- Caso 2: DNS tunneling ---
+# Consulta inusualmente grande: el qname del túnel ocupa 121 caracteres.
+alert udp any any -> any 53 (msg:"CU2 consulta DNS mayor a 100 bytes (posible tunel)"; dsize:>100; threshold: type threshold, track by_src, count 20, seconds 10; classtype:policy-violation; sid:1002001; rev:1;)
+# Etiqueta de 40 o más caracteres del alfabeto Base32: firma del canal.
+alert dns any any -> any any (msg:"CU2 etiqueta DNS larga tipo Base32 (posible tunel)"; dns_query; pcre:"/^[A-Z2-7]{40,}\./"; classtype:policy-violation; sid:1002002; rev:1;)
+# Regla de solo frecuencia: sirve para discutir el falso positivo de la ráfaga.
+alert udp any any -> any 53 (msg:"CU2 rafaga de consultas DNS por origen"; threshold: type threshold, track by_src, count 50, seconds 10; classtype:policy-violation; sid:1002003; rev:1;)
+
+# --- Caso 6: reflexión/amplificación UDP ---
+# Respuesta DNS desproporcionada (2455 bytes) hacia un mismo destino.
+alert udp any 53 -> any any (msg:"CU6 respuesta DNS de gran tamano (posible amplificacion)"; dsize:>1000; threshold: type threshold, track by_dst, count 20, seconds 10; classtype:attempted-dos; sid:1006001; rev:1;)
+# Solicitud privada NTP modo 7 con código 42 (monlist).
+alert udp any any -> any 123 (msg:"CU6 solicitud NTP monlist (modo 7)"; content:"|17 00|"; depth:2; content:"|00 2a|"; offset:8; depth:2; classtype:attempted-dos; sid:1006002; rev:1;)
+# M-SEARCH repetido: cada solicitud genera varias respuestas.
+alert udp any any -> any 1900 (msg:"CU6 rafaga de M-SEARCH SSDP (posible reflexion)"; content:"M-SEARCH"; depth:8; threshold: type threshold, track by_src, count 20, seconds 10; classtype:attempted-dos; sid:1006003; rev:1;)

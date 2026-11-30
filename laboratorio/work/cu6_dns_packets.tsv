@@ -1,0 +1,360 @@
+1\0.000000000\172.28.50.20\172.28.50.53\40000\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+2\0.001630000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0d87)
+3\0.001637000\172.28.50.53\172.28.50.20\53\40000\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+4\0.056023000\172.28.50.20\172.28.50.53\40001\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+5\0.057032000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0d90)
+6\0.057040000\172.28.50.53\172.28.50.20\53\40001\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+7\0.099965000\172.28.50.20\172.28.50.53\40002\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+8\0.101032000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0d92)
+9\0.101045000\172.28.50.53\172.28.50.20\53\40002\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+10\0.163833000\172.28.50.20\172.28.50.53\40003\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+11\0.164775000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0d93)
+12\0.164784000\172.28.50.53\172.28.50.20\53\40003\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+13\0.212531000\172.28.50.20\172.28.50.53\40004\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+14\0.213388000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0d9f)
+15\0.213397000\172.28.50.53\172.28.50.20\53\40004\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+16\0.264005000\172.28.50.20\172.28.50.53\40005\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+17\0.265121000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0da3)
+18\0.265134000\172.28.50.53\172.28.50.20\53\40005\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+19\0.319970000\172.28.50.20\172.28.50.53\40006\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+20\0.320919000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0da9)
+21\0.320929000\172.28.50.53\172.28.50.20\53\40006\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+22\0.368066000\172.28.50.20\172.28.50.53\40007\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+23\0.369039000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dac)
+24\0.369048000\172.28.50.53\172.28.50.20\53\40007\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+25\0.407959000\172.28.50.20\172.28.50.53\40008\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+26\0.408891000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dad)
+27\0.408900000\172.28.50.53\172.28.50.20\53\40008\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+28\0.455887000\172.28.50.20\172.28.50.53\40009\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+29\0.456828000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0db4)
+30\0.456838000\172.28.50.53\172.28.50.20\53\40009\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+31\0.499861000\172.28.50.20\172.28.50.53\40010\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+32\0.500812000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dba)
+33\0.500822000\172.28.50.53\172.28.50.20\53\40010\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+34\0.547876000\172.28.50.20\172.28.50.53\40011\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+35\0.548856000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dbc)
+36\0.548866000\172.28.50.53\172.28.50.20\53\40011\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+37\0.595840000\172.28.50.20\172.28.50.53\40012\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+38\0.596846000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dc1)
+39\0.596856000\172.28.50.53\172.28.50.20\53\40012\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+40\0.648031000\172.28.50.20\172.28.50.53\40013\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+41\0.649284000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dc7)
+42\0.649297000\172.28.50.53\172.28.50.20\53\40013\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+43\0.687919000\172.28.50.20\172.28.50.53\40014\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+44\0.688859000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dd0)
+45\0.688868000\172.28.50.53\172.28.50.20\53\40014\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+46\0.740216000\172.28.50.20\172.28.50.53\40015\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+47\0.741180000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dda)
+48\0.741190000\172.28.50.53\172.28.50.20\53\40015\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+49\0.788506000\172.28.50.20\172.28.50.53\40016\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+50\0.789357000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0de2)
+51\0.789366000\172.28.50.53\172.28.50.20\53\40016\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+52\0.844158000\172.28.50.20\172.28.50.53\40017\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+53\0.845278000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0de3)
+54\0.845288000\172.28.50.53\172.28.50.20\53\40017\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+55\0.892232000\172.28.50.20\172.28.50.53\40018\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+56\0.893161000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0de4)
+57\0.893171000\172.28.50.53\172.28.50.20\53\40018\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+58\0.940215000\172.28.50.20\172.28.50.53\40019\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+59\0.941390000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ded)
+60\0.941402000\172.28.50.53\172.28.50.20\53\40019\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+61\0.980157000\172.28.50.20\172.28.50.53\40020\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+62\0.981138000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0df1)
+63\0.981147000\172.28.50.53\172.28.50.20\53\40020\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+64\1.024075000\172.28.50.20\172.28.50.53\40021\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+65\1.025067000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0df7)
+66\1.025077000\172.28.50.53\172.28.50.20\53\40021\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+67\1.049592000\172.28.50.20\172.28.50.53\40022\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+68\1.050507000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0dfa)
+69\1.050516000\172.28.50.53\172.28.50.20\53\40022\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+70\1.128057000\172.28.50.20\172.28.50.53\40023\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+71\1.129069000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e02)
+72\1.129080000\172.28.50.53\172.28.50.20\53\40023\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+73\1.175837000\172.28.50.20\172.28.50.53\40024\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+74\1.177017000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e09)
+75\1.177035000\172.28.50.53\172.28.50.20\53\40024\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+76\1.215983000\172.28.50.20\172.28.50.53\40025\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+77\1.216947000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e0f)
+78\1.216957000\172.28.50.53\172.28.50.20\53\40025\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+79\1.267994000\172.28.50.20\172.28.50.53\40026\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+80\1.268933000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e16)
+81\1.268942000\172.28.50.53\172.28.50.20\53\40026\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+82\1.308028000\172.28.50.20\172.28.50.53\40027\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+83\1.309109000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e1d)
+84\1.309124000\172.28.50.53\172.28.50.20\53\40027\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+85\1.364140000\172.28.50.20\172.28.50.53\40028\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+86\1.365105000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e21)
+87\1.365115000\172.28.50.53\172.28.50.20\53\40028\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+88\1.404414000\172.28.50.20\172.28.50.53\40029\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+89\1.405495000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e2a)
+90\1.405507000\172.28.50.53\172.28.50.20\53\40029\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+91\1.452194000\172.28.50.20\172.28.50.53\40030\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+92\1.453182000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e33)
+93\1.453191000\172.28.50.53\172.28.50.20\53\40030\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+94\1.491895000\172.28.50.20\172.28.50.53\40031\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+95\1.492831000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e34)
+96\1.492841000\172.28.50.53\172.28.50.20\53\40031\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+97\1.547939000\172.28.50.20\172.28.50.53\40032\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+98\1.548869000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e3f)
+99\1.548880000\172.28.50.53\172.28.50.20\53\40032\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+100\1.595877000\172.28.50.20\172.28.50.53\40033\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+101\1.596923000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e41)
+102\1.596932000\172.28.50.53\172.28.50.20\53\40033\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+103\1.648189000\172.28.50.20\172.28.50.53\40034\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+104\1.649134000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e45)
+105\1.649146000\172.28.50.53\172.28.50.20\53\40034\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+106\1.704051000\172.28.50.20\172.28.50.53\40035\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+107\1.705112000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e52)
+108\1.705124000\172.28.50.53\172.28.50.20\53\40035\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+109\1.748090000\172.28.50.20\172.28.50.53\40036\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+110\1.749014000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e53)
+111\1.749023000\172.28.50.53\172.28.50.20\53\40036\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+112\1.808282000\172.28.50.20\172.28.50.53\40037\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+113\1.809529000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e55)
+114\1.809546000\172.28.50.53\172.28.50.20\53\40037\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+115\1.864262000\172.28.50.20\172.28.50.53\40038\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+116\1.865430000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e5a)
+117\1.865446000\172.28.50.53\172.28.50.20\53\40038\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+118\1.912081000\172.28.50.20\172.28.50.53\40039\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+119\1.913456000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e63)
+120\1.913474000\172.28.50.53\172.28.50.20\53\40039\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+121\1.960133000\172.28.50.20\172.28.50.53\40040\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+122\1.961319000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e67)
+123\1.961332000\172.28.50.53\172.28.50.20\53\40040\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+124\2.008124000\172.28.50.20\172.28.50.53\40041\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+125\2.009149000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e72)
+126\2.009160000\172.28.50.53\172.28.50.20\53\40041\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+127\2.063848000\172.28.50.20\172.28.50.53\40042\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+128\2.064765000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e74)
+129\2.064777000\172.28.50.53\172.28.50.20\53\40042\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+130\2.120098000\172.28.50.20\172.28.50.53\40043\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+131\2.121142000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e80)
+132\2.121156000\172.28.50.53\172.28.50.20\53\40043\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+133\2.167862000\172.28.50.20\172.28.50.53\40044\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+134\2.168770000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e89)
+135\2.168781000\172.28.50.53\172.28.50.20\53\40044\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+136\2.215835000\172.28.50.20\172.28.50.53\40045\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+137\2.216797000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e92)
+138\2.216807000\172.28.50.53\172.28.50.20\53\40045\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+139\2.263953000\172.28.50.20\172.28.50.53\40046\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+140\2.264916000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0e99)
+141\2.264925000\172.28.50.53\172.28.50.20\53\40046\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+142\2.319940000\172.28.50.20\172.28.50.53\40047\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+143\2.320831000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ea6)
+144\2.320840000\172.28.50.53\172.28.50.20\53\40047\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+145\2.367872000\172.28.50.20\172.28.50.53\40048\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+146\2.368815000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0eab)
+147\2.368826000\172.28.50.53\172.28.50.20\53\40048\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+148\2.420151000\172.28.50.20\172.28.50.53\40049\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+149\2.421209000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0eac)
+150\2.421220000\172.28.50.53\172.28.50.20\53\40049\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+151\2.472269000\172.28.50.20\172.28.50.53\40050\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+152\2.473217000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0eb9)
+153\2.473226000\172.28.50.53\172.28.50.20\53\40050\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+154\2.519991000\172.28.50.20\172.28.50.53\40051\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+155\2.521001000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ebe)
+156\2.521010000\172.28.50.53\172.28.50.20\53\40051\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+157\2.592005000\172.28.50.20\172.28.50.53\40052\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+158\2.593102000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ece)
+159\2.593116000\172.28.50.53\172.28.50.20\53\40052\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+160\2.667927000\172.28.50.20\172.28.50.53\40053\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+161\2.668974000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0edf)
+162\2.668987000\172.28.50.53\172.28.50.20\53\40053\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+163\2.724028000\172.28.50.20\172.28.50.53\40054\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+164\2.724963000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ee2)
+165\2.724976000\172.28.50.53\172.28.50.20\53\40054\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+166\2.771864000\172.28.50.20\172.28.50.53\40055\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+167\2.772822000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0eea)
+168\2.772831000\172.28.50.53\172.28.50.20\53\40055\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+169\2.828031000\172.28.50.20\172.28.50.53\40056\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+170\2.829046000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ef2)
+171\2.829058000\172.28.50.53\172.28.50.20\53\40056\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+172\2.876656000\172.28.50.20\172.28.50.53\40057\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+173\2.877867000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0efe)
+174\2.877889000\172.28.50.53\172.28.50.20\53\40057\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+175\2.932080000\172.28.50.20\172.28.50.53\40058\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+176\2.933101000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f08)
+177\2.933115000\172.28.50.53\172.28.50.20\53\40058\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+178\2.992109000\172.28.50.20\172.28.50.53\40059\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+179\2.993119000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f14)
+180\2.993129000\172.28.50.53\172.28.50.20\53\40059\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+181\3.039869000\172.28.50.20\172.28.50.53\40060\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+182\3.040820000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f19)
+183\3.040831000\172.28.50.53\172.28.50.20\53\40060\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+184\3.099919000\172.28.50.20\172.28.50.53\40061\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+185\3.101114000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f1b)
+186\3.101130000\172.28.50.53\172.28.50.20\53\40061\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+187\3.144007000\172.28.50.20\172.28.50.53\40062\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+188\3.144982000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f21)
+189\3.144993000\172.28.50.53\172.28.50.20\53\40062\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+190\3.199880000\172.28.50.20\172.28.50.53\40063\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+191\3.200861000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f22)
+192\3.200870000\172.28.50.53\172.28.50.20\53\40063\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+193\3.256028000\172.28.50.20\172.28.50.53\40064\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+194\3.256935000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f29)
+195\3.256947000\172.28.50.53\172.28.50.20\53\40064\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+196\3.303804000\172.28.50.20\172.28.50.53\40065\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+197\3.304796000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f33)
+198\3.304806000\172.28.50.53\172.28.50.20\53\40065\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+199\3.352141000\172.28.50.20\172.28.50.53\40066\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+200\3.353041000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f3a)
+201\3.353050000\172.28.50.53\172.28.50.20\53\40066\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+202\3.407787000\172.28.50.20\172.28.50.53\40067\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+203\3.408920000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f47)
+204\3.408935000\172.28.50.53\172.28.50.20\53\40067\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+205\3.455956000\172.28.50.20\172.28.50.53\40068\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+206\3.456793000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f4a)
+207\3.456802000\172.28.50.53\172.28.50.20\53\40068\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+208\3.504213000\172.28.50.20\172.28.50.53\40069\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+209\3.505136000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f50)
+210\3.505145000\172.28.50.53\172.28.50.20\53\40069\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+211\3.575883000\172.28.50.20\172.28.50.53\40070\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+212\3.576809000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f5e)
+213\3.576820000\172.28.50.53\172.28.50.20\53\40070\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+214\3.616009000\172.28.50.20\172.28.50.53\40071\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+215\3.616973000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f63)
+216\3.616984000\172.28.50.53\172.28.50.20\53\40071\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+217\3.664283000\172.28.50.20\172.28.50.53\40072\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+218\3.665258000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f64)
+219\3.665269000\172.28.50.53\172.28.50.20\53\40072\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+220\3.712076000\172.28.50.20\172.28.50.53\40073\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+221\3.712976000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f6d)
+222\3.712985000\172.28.50.53\172.28.50.20\53\40073\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+223\3.764181000\172.28.50.20\172.28.50.53\40074\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+224\3.765165000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f7a)
+225\3.765174000\172.28.50.53\172.28.50.20\53\40074\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+226\3.811837000\172.28.50.20\172.28.50.53\40075\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+227\3.812827000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f7e)
+228\3.812836000\172.28.50.53\172.28.50.20\53\40075\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+229\3.872026000\172.28.50.20\172.28.50.53\40076\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+230\3.872930000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f8d)
+231\3.872939000\172.28.50.53\172.28.50.20\53\40076\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+232\3.928250000\172.28.50.20\172.28.50.53\40077\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+233\3.929177000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0f97)
+234\3.929186000\172.28.50.53\172.28.50.20\53\40077\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+235\3.972131000\172.28.50.20\172.28.50.53\40078\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+236\3.973058000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fa2)
+237\3.973068000\172.28.50.53\172.28.50.20\53\40078\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+238\4.020152000\172.28.50.20\172.28.50.53\40079\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+239\4.021259000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fab)
+240\4.021270000\172.28.50.53\172.28.50.20\53\40079\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+241\4.067854000\172.28.50.20\172.28.50.53\40080\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+242\4.068858000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fb5)
+243\4.068868000\172.28.50.53\172.28.50.20\53\40080\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+244\4.127918000\172.28.50.20\172.28.50.53\40081\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+245\4.128911000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fb8)
+246\4.128922000\172.28.50.53\172.28.50.20\53\40081\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+247\4.175970000\172.28.50.20\172.28.50.53\40082\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+248\4.177044000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fbc)
+249\4.177056000\172.28.50.53\172.28.50.20\53\40082\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+250\4.219877000\172.28.50.20\172.28.50.53\40083\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+251\4.220817000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fc6)
+252\4.220827000\172.28.50.53\172.28.50.20\53\40083\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+253\4.268082000\172.28.50.20\172.28.50.53\40084\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+254\4.268978000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fce)
+255\4.268989000\172.28.50.53\172.28.50.20\53\40084\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+256\4.324133000\172.28.50.20\172.28.50.53\40085\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+257\4.325133000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fd0)
+258\4.325143000\172.28.50.53\172.28.50.20\53\40085\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+259\4.372182000\172.28.50.20\172.28.50.53\40086\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+260\4.373077000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fd2)
+261\4.373086000\172.28.50.53\172.28.50.20\53\40086\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+262\4.428588000\172.28.50.20\172.28.50.53\40087\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+263\4.429812000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fdf)
+264\4.429827000\172.28.50.53\172.28.50.20\53\40087\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+265\4.472129000\172.28.50.20\172.28.50.53\40088\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+266\4.473089000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fe5)
+267\4.473098000\172.28.50.53\172.28.50.20\53\40088\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+268\4.524289000\172.28.50.20\172.28.50.53\40089\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+269\4.525412000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0fe7)
+270\4.525424000\172.28.50.53\172.28.50.20\53\40089\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+271\4.563965000\172.28.50.20\172.28.50.53\40090\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+272\4.564904000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ff0)
+273\4.564918000\172.28.50.53\172.28.50.20\53\40090\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+274\4.608336000\172.28.50.20\172.28.50.53\40091\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+275\4.609218000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ff1)
+276\4.609229000\172.28.50.53\172.28.50.20\53\40091\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+277\4.660145000\172.28.50.20\172.28.50.53\40092\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+278\4.661111000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=0ff8)
+279\4.661121000\172.28.50.53\172.28.50.20\53\40092\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+280\4.716086000\172.28.50.20\172.28.50.53\40093\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+281\4.717010000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1001)
+282\4.717020000\172.28.50.53\172.28.50.20\53\40093\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+283\4.755851000\172.28.50.20\172.28.50.53\40094\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+284\4.756809000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1002)
+285\4.756818000\172.28.50.53\172.28.50.20\53\40094\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+286\4.808265000\172.28.50.20\172.28.50.53\40095\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+287\4.809316000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1009)
+288\4.809328000\172.28.50.53\172.28.50.20\53\40095\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+289\4.872425000\172.28.50.20\172.28.50.53\40096\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+290\4.873336000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1017)
+291\4.873345000\172.28.50.53\172.28.50.20\53\40096\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+292\4.920431000\172.28.50.20\172.28.50.53\40097\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+293\4.921424000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=101b)
+294\4.921434000\172.28.50.53\172.28.50.20\53\40097\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+295\4.980215000\172.28.50.20\172.28.50.53\40098\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+296\4.981142000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1023)
+297\4.981150000\172.28.50.53\172.28.50.20\53\40098\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+298\5.032529000\172.28.50.20\172.28.50.53\40099\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+299\5.033415000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=102e)
+300\5.033424000\172.28.50.53\172.28.50.20\53\40099\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+301\5.083996000\172.28.50.20\172.28.50.53\40100\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+302\5.085065000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1032)
+303\5.085075000\172.28.50.53\172.28.50.20\53\40100\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+304\5.128043000\172.28.50.20\172.28.50.53\40101\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+305\5.129062000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1034)
+306\5.129073000\172.28.50.53\172.28.50.20\53\40101\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+307\5.184136000\172.28.50.20\172.28.50.53\40102\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+308\5.185129000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=103c)
+309\5.185138000\172.28.50.53\172.28.50.20\53\40102\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+310\5.248117000\172.28.50.20\172.28.50.53\40103\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+311\5.249035000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1047)
+312\5.249045000\172.28.50.53\172.28.50.20\53\40103\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+313\5.295987000\172.28.50.20\172.28.50.53\40104\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+314\5.296876000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1053)
+315\5.296885000\172.28.50.53\172.28.50.20\53\40104\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+316\5.344480000\172.28.50.20\172.28.50.53\40105\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+317\5.345387000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1055)
+318\5.345396000\172.28.50.53\172.28.50.20\53\40105\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+319\5.392058000\172.28.50.20\172.28.50.53\40106\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+320\5.392976000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=105e)
+321\5.392987000\172.28.50.53\172.28.50.20\53\40106\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+322\5.440219000\172.28.50.20\172.28.50.53\40107\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+323\5.441293000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1069)
+324\5.441308000\172.28.50.53\172.28.50.20\53\40107\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+325\5.491806000\172.28.50.20\172.28.50.53\40108\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+326\5.492802000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=106e)
+327\5.492812000\172.28.50.53\172.28.50.20\53\40108\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+328\5.539937000\172.28.50.20\172.28.50.53\40109\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+329\5.540899000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1070)
+330\5.540909000\172.28.50.53\172.28.50.20\53\40109\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+331\5.588220000\172.28.50.20\172.28.50.53\40110\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+332\5.589089000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1072)
+333\5.589097000\172.28.50.53\172.28.50.20\53\40110\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+334\5.643892000\172.28.50.20\172.28.50.53\40111\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+335\5.644852000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=107d)
+336\5.644863000\172.28.50.53\172.28.50.20\53\40111\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+337\5.684124000\172.28.50.20\172.28.50.53\40112\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+338\5.684998000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1081)
+339\5.685045000\172.28.50.53\172.28.50.20\53\40112\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+340\5.736162000\172.28.50.20\172.28.50.53\40113\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+341\5.737203000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1085)
+342\5.737214000\172.28.50.53\172.28.50.20\53\40113\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+343\5.775918000\172.28.50.20\172.28.50.53\40114\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+344\5.777014000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=108c)
+345\5.777028000\172.28.50.53\172.28.50.20\53\40114\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+346\5.824007000\172.28.50.20\172.28.50.53\40115\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+347\5.824880000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=1092)
+348\5.824889000\172.28.50.53\172.28.50.20\53\40115\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+349\5.872131000\172.28.50.20\172.28.50.53\40116\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+350\5.873073000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=109b)
+351\5.873083000\172.28.50.53\172.28.50.20\53\40116\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+352\5.915860000\172.28.50.20\172.28.50.53\40117\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+353\5.916814000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=10a6)
+354\5.916824000\172.28.50.53\172.28.50.20\53\40117\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+355\5.963844000\172.28.50.20\172.28.50.53\40118\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+356\5.964886000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=10ad)
+357\5.964896000\172.28.50.53\172.28.50.20\53\40118\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT
+358\6.011906000\172.28.50.20\172.28.50.53\40119\53\73\False\0\Standard query 0x0000 TXT big.lab.local
+359\6.012892000\172.28.50.53\172.28.50.20\\\1514\True\0\Fragmented IP protocol (proto=UDP 17, off=0, ID=10b4)
+360\6.012903000\172.28.50.53\172.28.50.20\53\40119\1017\False\185\Standard query response 0x0000 TXT big.lab.local TXT

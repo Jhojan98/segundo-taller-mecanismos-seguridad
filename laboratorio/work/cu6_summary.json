@@ -1,0 +1,120 @@
+[
+  {
+    "archivo": "CU6_01_udp_baseline.pcap",
+    "fase": "baseline",
+    "tramas": 27,
+    "bytes": 3344,
+    "duracion_s": 1.901,
+    "tramas_por_s": 14.2,
+    "kbps": 14.1,
+    "peticiones": 12,
+    "respuestas_tramas": 15,
+    "mensajes_dns_respuesta": 10,
+    "bytes_peticiones": 956,
+    "bytes_respuestas": 2388,
+    "factor_amplificacion_bytes": 2.5,
+    "factor_amplificacion_tramas": 1.2,
+    "bytes_peticion_promedio": 79.7,
+    "bytes_respuesta_promedio": 159.2,
+    "victimas_unicas": [
+      "172.28.50.10"
+    ],
+    "puertos_destino": {
+      "DNS": 10,
+      "NTP": 1,
+      "SSDP": 1
+    },
+    "respuestas_fragmentadas": 0
+  },
+  {
+    "archivo": "CU6_02_dns_amplification.pcap",
+    "fase": "dns_amp",
+    "tramas": 360,
+    "bytes": 312480,
+    "duracion_s": 6.013,
+    "tramas_por_s": 59.9,
+    "kbps": 415.7,
+    "peticiones": 120,
+    "respuestas_tramas": 240,
+    "mensajes_dns_respuesta": 120,
+    "bytes_peticiones": 8760,
+    "bytes_respuestas": 303720,
+    "factor_amplificacion_bytes": 34.7,
+    "factor_amplificacion_tramas": 2.0,
+    "bytes_peticion_promedio": 73.0,
+    "bytes_respuesta_promedio": 1265.5,
+    "victimas_unicas": [
+      "172.28.50.20"
+    ],
+    "puertos_destino": {
+      "DNS": 120
+    },
+    "respuestas_fragmentadas": 240
+  },
+  {
+    "archivo": "CU6_03_ntp_monlist.pcap",
+    "fase": "ntp_monlist",
+    "tramas": 80,
+    "bytes": 23040,
+    "duracion_s": 2.196,
+    "tramas_por_s": 36.4,
+    "kbps": 83.9,
+    "peticiones": 40,
+    "respuestas_tramas": 40,
+    "mensajes_dns_respuesta": 0,
+    "bytes_peticiones": 3760,
+    "bytes_respuestas": 19280,
+    "factor_amplificacion_bytes": 5.1,
+    "factor_amplificacion_tramas": 1.0,
+    "bytes_peticion_promedio": 94.0,
+    "bytes_respuesta_promedio": 482.0,
+    "victimas_unicas": [
+      "172.28.50.20"
+    ],
+    "puertos_destino": {
+      "NTP": 40
+    },
+    "respuestas_fragmentadas": 0
+  },
+  {
+    "archivo": "CU6_04_ssdp_mssearch.pcap",
+    "fase": "ssdp_mssearch",
+    "tramas": 200,
+    "bytes": 61760,
+    "duracion_s": 2.376,
+    "tramas_por_s": 84.2,
+    "kbps": 207.9,
+    "peticiones": 40,
+    "respuestas_tramas": 160,
+    "mensajes_dns_respuesta": 0,
+    "bytes_peticiones": 5440,
+    "bytes_respuestas": 56320,
+    "factor_amplificacion_bytes": 10.4,
+    "factor_amplificacion_tramas": 4.0,
+    "bytes_peticion_promedio": 136.0,
+    "bytes_respuesta_promedio": 352.0,
+    "victimas_unicas": [
+      "172.28.50.20"
+    ],
+    "puertos_destino": {
+      "SSDP": 40
+    },
+    "respuestas_fragmentadas": 0
+  },
+  {
+    "archivo": "CU6_05_victim_inbound.pcap",
+    "fase": "Vista de la víctima",
+    "tramas": 440,
+    "bytes": 379320,
+    "duracion_s": 11.698,
+    "tramas_por_s": 37.6,
+    "kbps": 259.4,
+    "puertos_origen": {
+      "": 120,
+      "53": 120,
+      "123": 40,
+      "1900": 160
+    },
+    "destinos_unicos": 1
+  }
+]

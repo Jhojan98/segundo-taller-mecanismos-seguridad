@@ -1,0 +1,13 @@
+[CU6] 1/4 línea base: DNS, NTP y SSDP legítimos
+  fase baseline      2.46 s
+  10 consultas DNS + 1 NTP cliente (48 B) + 1 M-SEARCH SSDP
+[CU6] 2/4 amplificación DNS: consultas TXT con origen falsificado
+  fase dns_amp       6.57 s
+  120 consultas de 78 B con origen 172.28.50.20 -> respuestas de ~2455 B
+[CU6] 3/4 NTP monlist: consultas privadas con origen falsificado
+  fase ntp_monlist   2.75 s
+  40 consultas de 52 B -> respuestas emuladas de 440 B
+[CU6] 4/4 SSDP: M-SEARCH con origen falsificado
+  fase ssdp_mssearch  2.94 s
+  40 M-SEARCH de 110 B -> 4 respuestas de ~620 B cada una
+fronteras de fase en /lab/cu6_phases.json

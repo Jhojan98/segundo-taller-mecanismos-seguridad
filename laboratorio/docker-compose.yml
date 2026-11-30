@@ -14,9 +14,25 @@ services:
     build: ./victim
     container_name: lab-victim
     restart: unless-stopped
+    volumes:
+      - ./captures:/captures
     networks:
       labnet:
         ipv4_address: 172.28.50.20
+
+  reflector:
+    build: ./reflector
+    container_name: lab-reflector
+    restart: unless-stopped
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    volumes:
+      - ./captures:/captures
+      - ./work:/lab
+    networks:
+      labnet:
+        ipv4_address: 172.28.50.53
 
   xmpp-insecure:
     image: prosody/prosody:latest
@@ -49,6 +65,7 @@ services:
         ipv4_address: 172.28.50.31
 
   analyst:
+    build: ./analyst
     image: lab-analyst
     container_name: lab-analyst
     cap_add:

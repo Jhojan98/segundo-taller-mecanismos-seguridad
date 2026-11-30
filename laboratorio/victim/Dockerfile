@@ -1,6 +1,6 @@
 FROM alpine:3.20
 
-RUN apk add --no-cache nginx openssh-server python3 busybox-extras tzdata
+RUN apk add --no-cache nginx openssh-server python3 busybox-extras tzdata tcpdump
 
 COPY banners.py /opt/banners.py
 COPY entrypoint.sh /entrypoint.sh
