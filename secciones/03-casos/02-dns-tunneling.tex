@@ -16,9 +16,9 @@ El laboratorio se desplegó sobre la red Docker aislada \texttt{172.28.50.0/24} 
 
 \begin{enumerate}
 	\item \textbf{Integridad:} se calculó el SHA-256 de cada captura antes de analizarla y se conservó una copia sin modificar (Figura~\ref{fig:c2_hashes}).
-	\item \textbf{Línea base:} se enviaron 24 consultas A, AAAA y TXT a cinco nombres cortos (\texttt{www}, \texttt{mail}, \texttt{api}, \texttt{cdn} y \texttt{portal}), con intervalos irregulares, y se capturó \texttt{CU2\_01\_dns\_baseline.pcap}.
+	\item \textbf{Línea base:} se enviaron 24 consultas A, AAAA y TXT a nombres cortos tomados de un conjunto de cinco (\texttt{www}, \texttt{mail}, \texttt{api}, \texttt{cdn} y \texttt{portal}), con intervalos irregulares, y se capturó \texttt{CU2\_01\_dns\_baseline.pcap}.
 	\item \textbf{Túnel didáctico:} se enviaron 80 consultas TXT con 100~caracteres Base32 repartidos en dos etiquetas de 50, un contador de secuencia y el dominio \texttt{exfil.lab.local}; el nombre completo midió 121~caracteres y la cadencia fue de 250~ms (Figura~\ref{fig:c2_paquetes}). La carga es sintética, generada con semilla fija, y no contiene información real.
-	\item \textbf{Ráfaga legítima:} se resolvieron 60 nombres cortos (\texttt{host001} a \texttt{host060}) en 3,4~s para obtener una carga de alta frecuencia pero sin contenido codificado (control de falsos positivos).
+	\item \textbf{Ráfaga legítima:} se resolvieron 60 nombres cortos (\texttt{host001} a \texttt{host060}) en 3,6~s para obtener una carga de alta frecuencia pero sin contenido codificado (control de falsos positivos).
 	\item \textbf{Análisis:} con \texttt{tshark} se exportaron los campos de cada consulta y el script \texttt{analyze\_cu2.py} calculó longitud del nombre, número de etiquetas, entropía de Shannon de la primera etiqueta, unicidad, tasa, variabilidad del intervalo y tamaños de consulta y respuesta.
 	\item \textbf{Validación con IDS:} las tres capturas se reprocesaron con Suricata~7.0.7 y las reglas de \texttt{laboratorio/suricata/local.rules}.
 \end{enumerate}
@@ -58,7 +58,7 @@ La Tabla~\ref{tab:c2_metricas} resume las tres fases. Cada cifra proviene del mi
 		\toprule
 		\textbf{Fase} & \textbf{Cons.} & \textbf{Únicas} & \textbf{qname (med./máx.)} & \textbf{Entropía} & \textbf{Tasa (q/s)} & \textbf{Intervalo (ms)} & \textbf{Bytes cons./resp.} \\
 		\midrule
-		Línea base & 24 & 5 & 14,1 / 16 & 1,56 & 3,91 & 266,7 $\pm$ 66,7 & 74,1 / 88,7 \\
+		Línea base & 24 & 4 & 14,1 / 16 & 1,56 & 3,91 & 266,7 $\pm$ 66,7 & 74,1 / 88,7 \\
 		Túnel & 80 & 80 & 121,0 / 121 & 4,49 & 3,55 & 285,2 $\pm$ 8,3 & 181,0 / 201,0 \\
 		Ráfaga & 60 & 60 & 17,0 / 17 & 2,71 & 16,61 & 61,2 $\pm$ 8,7 & 77,0 / 77,0 \\
 		\bottomrule
@@ -66,9 +66,9 @@ La Tabla~\ref{tab:c2_metricas} resume las tres fases. Cada cifra proviene del mi
 \end{table}
 
 \begin{itemize}
-	\item \textbf{Línea base:} 24 consultas y 24 respuestas; solo cinco nombres distintos, una etiqueta izquierda de 4,1~caracteres en promedio y entropía de 1,56~bits por carácter. El intervalo entre consultas varía de forma natural ($\sigma = 66,7$~ms) porque el cliente espera la respuesta antes de la siguiente.
+	\item \textbf{Línea base:} 24 consultas y 24 respuestas; solo cuatro nombres distintos de los cinco del conjunto, una etiqueta izquierda de 4,1~caracteres en promedio y entropía de 1,56~bits por carácter. El intervalo entre consultas varía de forma natural ($\sigma = 66,7$~ms) porque el cliente espera la respuesta antes de la siguiente.
 	\item \textbf{Túnel:} 80 consultas TXT y 80 respuestas; 80 nombres distintos (100\,\% de unicidad), etiquetas de 50~caracteres, entropía de 4,49~bits por carácter en la primera etiqueta y 5,01 en el subdominio completo. La entropía de Base32 tiene un techo teórico de 5~bits por carácter, por lo que el valor observado es alto para esa codificación.
-	\item \textbf{Ráfaga legítima:} 60 consultas A en 3,4~s (16,61~consultas/s), nombres de 17~caracteres y entropía de 2,71. Es la fase más rápida de las tres y, aun así, no es un túnel.
+	\item \textbf{Ráfaga legítima:} 60 consultas A en 3,6~s (16,61~consultas/s), nombres de 17~caracteres y entropía de 2,71. Es la fase más rápida de las tres y, aun así, no es un túnel.
 \end{itemize}
 
 \begin{figure}[H]
@@ -182,7 +182,7 @@ Ninguna medida debe impedir la resolución legítima: bloquear DNS de forma indi
 		Identificador & Caso 2 (DNS tunneling), evidencias \texttt{01\_topologia\_lab.png} a \texttt{08\_suricata\_alertas.png}. Analista: equipo de laboratorio. \\ \hline
 		Fecha y hora & 10 de noviembre de 2026, 16:51 (UTC$-$5); \texttt{CU2\_01}, \texttt{CU2\_02} y \texttt{CU2\_03}. \\ \hline
 		Origen/destino & Analista \texttt{172.28.50.10} hacia el resolver \texttt{172.28.50.53}, puerto UDP/53. \\ \hline
-		Observación & Tres perfiles de consulta: 24 consultas cortas, 80 consultas TXT de 121~caracteres con 100~caracteres Base32 y 60 consultas cortas en 3,4~s. \\ \hline
+		Observación & Tres perfiles de consulta: 24 consultas cortas, 80 consultas TXT de 121~caracteres con 100~caracteres Base32 y 60 consultas cortas en 3,6~s. \\ \hline
 		Hipótesis & Un túnel DNS se manifestará por nombres largos, alta entropía, predominio de TXT y concentración bajo un dominio, no necesariamente por una tasa alta. \\ \hline
 		Validación & \texttt{tshark} y el script de análisis: longitud 121 frente a 14,1; entropía 4,49 frente a 1,56; 80/80 nombres únicos. Suricata: 0, 82 y 1 alertas en línea base, túnel y ráfaga. \\ \hline
 		Severidad & Media en producción (fuga potencial de datos y persistencia del canal); informativa en el laboratorio aislado. \\ \hline
