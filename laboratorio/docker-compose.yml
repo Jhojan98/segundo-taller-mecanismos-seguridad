@@ -68,6 +68,7 @@ services:
     build: ./analyst
     image: lab-analyst
     container_name: lab-analyst
+    restart: unless-stopped
     cap_add:
       - NET_RAW
       - NET_ADMIN

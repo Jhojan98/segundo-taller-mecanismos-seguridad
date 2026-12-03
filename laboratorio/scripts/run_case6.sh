@@ -10,9 +10,13 @@
 # 5. calcula las métricas y exporta los extractos para las figuras.
 set -eu
 
+# Evita que Git Bash convierta /scripts/... y /captures/... en rutas Windows
+# al pasarlas a `docker compose exec`.
+export MSYS_NO_PATHCONV=1
+
 cd "$(dirname "$0")/.."
 
-docker compose restart reflector
+docker compose up -d --force-recreate reflector
 sleep 3
 
 docker compose exec -T -d victim \
@@ -22,7 +26,9 @@ sleep 2
 docker compose exec -T analyst sh /scripts/case6_udp.sh
 
 docker compose exec -T victim pkill -INT tcpdump || true
+docker compose exec -T reflector pkill -INT tcpdump || true
 sleep 2
+docker compose exec -T reflector cp /tmp/CU6_reflector_all.pcap /captures/CU6_reflector_all.pcap
 
 docker compose exec -T analyst python3 /scripts/split_cu6.py
 docker compose exec -T analyst python3 /scripts/analyze_cu6.py

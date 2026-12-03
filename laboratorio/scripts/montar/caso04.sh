@@ -32,10 +32,13 @@ paso "2/6 · Flash crowd legítimo (2 rondas de 100 peticiones concurrentes)"
 iniciar_captura "$EVID/02_flash.pcap" "tcp port 80"
 for r in 1 2; do
 	nota "  ronda $r"
+	pids=()
 	for _ in $(seq 1 100); do
 		curl -sS -o /dev/null --max-time 3 "http://$VICTIMA/" &
+		pids+=("$!")
 	done
-	wait
+	# Esperar solo a los curl; `wait` a secas esperaría también a tcpdump.
+	wait "${pids[@]}"
 	sleep 2
 done
 sleep 1

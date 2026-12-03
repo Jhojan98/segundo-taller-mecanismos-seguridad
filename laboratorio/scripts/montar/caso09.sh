@@ -50,7 +50,7 @@ else:
     print(f"  Puntaje:    {a['score']}")
     print(f"  Fuentes:    {a['fuentes']}")
     print(f"  Desglose:   {a['desglose']}")
-    print(f"  Alertas:    {len(a.get('alertas', []))}")
+    print(f"  Eventos:    {a.get('eventos', 0)}")
 PY
 fi
 

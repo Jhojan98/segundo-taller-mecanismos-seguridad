@@ -3,7 +3,8 @@
 Guía completa: qué hace cada forma de montaje, **qué genera cada caso** (archivos y
 resultados) y dónde quedan las evidencias.
 
-**Requisito en todos los casos:** Docker Desktop abierto y corriendo.
+**Requisito para los casos con Docker (1, 2, 4–10):** Docker Desktop abierto y corriendo.
+El Caso 3 se ejecuta en PowerShell del host y no necesita Docker.
 
 ```bash
 # Desde la raíz del repositorio:
@@ -14,8 +15,8 @@ cd "segundo-taller-mecanismos-seguridad"
 
 ## Dónde quedan las evidencias
 
-- **Script maestro / scripts de caso:** `laboratorio/work/montar/CUxx/` (en el host;
-  dentro del contenedor es `/lab/montar/CUxx/`).
+- **Script maestro / scripts de caso:** `laboratorio/work/montar/CU01…CU10/` (en el host;
+  dentro del contenedor es `/lab/montar/CU01…CU10/`).
 - **Scripts originales (`case2_dns.sh`, etc.):** `laboratorio/captures/` (PCAPs) y
   `laboratorio/work/` (resultados).
 - **Cada caso termina imprimiendo un resumen** con los archivos generados y una
@@ -58,8 +59,9 @@ MONTAR_SIN_PAUSA=1 bash laboratorio/scripts/montar/montar.sh todos
 
 1. Verifica que Docker esté corriendo (si no, avisa).
 2. Construye la imagen `lab-analyst` si no existe (solo la primera vez).
-3. Levanta los contenedores: `lab-victim`, `lab-reflector`, `lab-xmpp-insecure`,
-   `lab-xmpp-secure`, `lab-analyst`.
+3. Levanta los contenedores: `lab-victim`, `lab-xmpp-insecure`, `lab-xmpp-secure`
+   y `lab-analyst`. No levanta `lab-reflector`: el Caso 6 analiza las capturas
+   que ya están en `Capturas PCAP/Originales/`.
 4. Espera a que la víctima responda.
 5. Registra los usuarios `alice`/`bob` en el XMPP inseguro (los necesita el Caso 10).
 6. Copia las capturas originales del repo al contenedor (`/lab/entrada/`).
@@ -67,7 +69,7 @@ MONTAR_SIN_PAUSA=1 bash laboratorio/scripts/montar/montar.sh todos
 
 ### Qué genera cada caso (resumen)
 
-| Caso | Qué genera | Archivos clave en `work/montar/CUxx/` |
+| Caso | Qué genera | Archivos clave en `work/montar/CU01…CU10/` |
 |---|---|---|
 | 1 | Handshake normal + SYN flood en vivo + comparación con PCAP de referencia | `01_handshake.pcap`, `02_flood.pcap`, `00_linea_base.txt`, `04_metricas.txt` |
 | 2 | Copia las 3 PCAP del caso (baseline, túnel, ráfaga) y calcula métricas | `CU2_0*.pcap`, `01_metricas.txt`, muestras de qnames |
@@ -107,9 +109,9 @@ bash /scripts/montar/caso09.sh   # Caso 9: pipeline SIEM sobre PCAPs existentes
 bash /scripts/montar/caso10.sh   # Caso 10: XMPP débil vs endurecido + MITM
 ```
 
-> Las PCAPs de entrada deben estar en `/lab/entrada/` (el script maestro las copia
-> automáticamente; si montas a mano, copia primero las de `Capturas PCAP/Originales/`
-> a `laboratorio/work/entrada/`).
+> Las PCAPs de entrada de los casos 2, 5 y 6 deben estar en `/lab/entrada/` (el
+> script maestro las copia automáticamente; si montas a mano, copia primero las
+> de `Capturas PCAP/Originales/` a `laboratorio/work/entrada/`).
 
 ---
 
@@ -174,19 +176,24 @@ Get-CimInstance Win32_Service | Select-Object Name, State, StartName | Sort-Obje
 # Muestra: servicios y con qué cuenta corren (LocalSystem = privilegio alto)
 
 Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 5
+# Requiere PowerShell como administrador. Sin permisos da "unauthorized
+# operation"; no es un fallo del laboratorio.
 # Muestra: eventos de login fallido (4625); vacío = sin intentos en la muestra
 ```
 
 **Caso 4 — IA / Isolation Forest**
 
 ```bash
-python3 /scripts/analyze_cu4.py --demo --out /lab/prueba_cu4
-# Genera: métricas de precisión/recall/F1 y falsos positivos del modelo
-#         comparado con la línea base 3σ, en /lab/prueba_cu4/
-
-cat /lab/prueba_cu4/metricas.json
+# OJO: el contenedor analista es mínimo y NO trae numpy/pandas/scikit-learn.
+# analyze_cu4.py --demo falla con ModuleNotFoundError. Para mostrar el
+# resultado del informe usa el JSON que ya está calculado:
+python3 -m json.tool /lab/cu4/metricas.json | head -40
 # Muestra: baseline_3sigma F1=0.8955 fp=21 | isolation_forest F1=0.9677 fp=6
-#          ráfaga legítima: 66.7% FP con IF, 100% con 3σ
+#          fp_rate_flash_crowd: 3σ=1.0 (100 %), IF=0.6667 (66.7 %)
+
+# Si tu equipo (host) tiene las librerías instaladas, el modelo se puede
+# ejecutar fuera del contenedor:
+#   python3 laboratorio/scripts/analyze_cu4.py --demo --out laboratorio/work/prueba_cu4
 ```
 
 **Caso 5 — TCP RST**
@@ -281,14 +288,18 @@ python3 /scripts/analyze_cu10.py \
 #         mensaje 'HOLA-BOB-SIN-TLS-2026' legible en la trama
 #         Con TLS: 0 coincidencias del cuerpo y la contraseña
 
-# Opcional en vivo (con contenedores xmpp arriba):
+# Opcional en vivo (con contenedores xmpp arriba). -name lab.local es
+# obligatorio: sin él, OpenSSL no completa el STARTTLS de XMPP.
 printf '' | openssl s_client -connect 172.28.50.30:5222 -starttls xmpp \
-  -servername lab.local -showcerts
-# Muestra: certificado CN=localhost autofirmado vencido 2022 -> exit 10
+  -name lab.local -servername lab.local -showcerts
+# Muestra: certificado CN=localhost autofirmado vencido en 2022 y
+#          "Verify return code: 10 (certificate has expired)".
+#          OJO: el proceso igual termina con código 0; con
+#          -verify_return_error termina con 1.
 
 printf '' | openssl s_client -connect 172.28.50.31:5222 -starttls xmpp \
-  -servername lab.local -CAfile /certs/ca.crt -verify_return_error
-# Muestra: certificado válido con CA local -> exit 0
+  -name lab.local -servername lab.local -CAfile /certs/ca.crt -verify_return_error
+# Muestra: certificado válido con la CA local y "Verify return code: 0 (ok)".
 ```
 
 ---
@@ -306,17 +317,19 @@ printf '' | openssl s_client -connect 172.28.50.31:5222 -starttls xmpp \
 | 7 | ICMP | Sí (3 escenarios) | `caso07.sh` | 3 PCAP + métricas + Suricata | `analisis.py cu7` |
 | 8 | Escaneo puertos | Sí (3 escaneos) | `caso08.sh` | 3 PCAP + nmap output + métricas | `analisis.py cu8` |
 | 9 | SIEM / correlación | No (pipeline) | `caso09.sh` | eve.json + alertas enriquecidas + prompt | `analyze_cu9.py` |
-| 10 | XMPP / TLS | Sí (2 servidores + MITM) | `caso10.sh` | 6 PCAP + s_client + análisis | `analyze_cu10.py` |
+| 10 | XMPP / TLS | Sí (2 servidores + MITM) | `caso10.sh` | 4 PCAP + s_client + análisis | `analyze_cu10.py` |
 
 ---
 
 ## Notas importantes
 
-- **El Caso 6 tiene un orquestador especial en el host:**
-  `sh laboratorio/scripts/run_case6.sh` — reinicia el reflector, abre captura
-  pasiva en la víctima, genera tráfico UDP con origen falsificado desde el
-  analista, detiene la captura y divide las PCAP por fase. El script maestro
-  (`montar.sh`) ya lo maneja si ejecutas el caso 6.
+- **El Caso 6 tiene dos caminos, no los confundas:**
+  `sh laboratorio/scripts/run_case6.sh` es el orquestador que **regenera** las
+  capturas en vivo (reinicia el reflector, captura en la víctima, genera UDP con
+  origen falsificado y divide las PCAP por fase). El script maestro `montar.sh`
+  **no** llama a `run_case6.sh`: su `caso06.sh` trabaja con las capturas que ya
+  están en `Capturas PCAP/Originales/`. Para la exposición, `montar.sh 6` es lo
+  rápido y seguro; `run_case6.sh` solo si quieres volver a generar el tráfico.
 
 - **El Caso 9 no genera tráfico nuevo**: corre Suricata sobre PCAPs de otros
   casos (CU7, CU8, CU4), normaliza y deduplica las alertas, agrupa por
@@ -332,8 +345,12 @@ printf '' | openssl s_client -connect 172.28.50.31:5222 -starttls xmpp \
 
 - **`suricata_pcap()`** (en `_comun.sh`) reprocesa cada PCAP con las reglas de
   `laboratorio/suricata/local.rules` y muestra cuántas alertas genera cada una.
-  Los casos 4, 7, 8 y 10 la usan; los casos 2 y 6 tienen reglas *propuestas* en
+  Los casos 4, 7, 8, 9 y 10 la usan; los casos 2 y 6 tienen reglas *propuestas* en
   el informe pero no están en `local.rules`.
+
+- **Si Docker Desktop se cierra a mitad de la demo:** vuelve a abrirlo, espera a
+  que `docker info` responda y ejecuta `bash laboratorio/scripts/montar/montar.sh up`.
+  Las evidencias ya generadas quedan en `laboratorio/work/montar/`.
 
 - **Para limpiar** evidencias generadas sin tocar las capturas originales:
   `bash laboratorio/scripts/montar/montar.sh limpiar`

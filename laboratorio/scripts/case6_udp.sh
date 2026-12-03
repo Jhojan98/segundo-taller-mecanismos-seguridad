@@ -2,9 +2,10 @@
 # Caso 6: línea base UDP y reproducción didáctica de reflexión/amplificación.
 #
 # El reflector (172.28.50.53) mantiene una captura continua en
-# /captures/CU6_reflector_all.pcap. Este script solo genera el tráfico y
-# anota las fronteras de cada fase en /lab/cu6_phases.json; después,
-# split_cu6.py recorta la captura maestra en un PCAP por escenario.
+# /tmp/CU6_reflector_all.pcap; run_case6.sh la copia a /captures antes de
+# recortarla. Este script solo genera el tráfico y anota las fronteras de
+# cada fase en /lab/cu6_phases.json; después, split_cu6.py recorta la
+# captura maestra en un PCAP por escenario.
 #
 # Las consultas con origen falsificado se dirigen exclusivamente al
 # reflector del laboratorio. No se envía nada a Internet ni a terceros.

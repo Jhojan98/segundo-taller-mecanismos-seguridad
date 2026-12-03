@@ -115,7 +115,8 @@ esperar_victima() {
 	printf 'Esperando a la víctima'
 	local i
 	for i in $(seq 1 90); do
-		if docker exec lab-analyst curl -fsS -m 2 http://172.28.50.20/ >/dev/null 2>&1; then
+		# Cualquier respuesta HTTP (incluido 404) prueba que nginx está vivo.
+		if docker exec lab-analyst curl -sS -m 2 -o /dev/null http://172.28.50.20/ >/dev/null 2>&1; then
 			printf ' OK\n'
 			return 0
 		fi
