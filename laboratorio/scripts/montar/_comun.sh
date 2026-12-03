@@ -79,6 +79,9 @@ suricata_pcap() {
 	local pcap="$1"
 	local out="$2"
 	local etiqueta="${3:-$(basename "$pcap")}"
+	# Suricata agrega al eve.json existente; si se repite el caso, los
+	# contadores se duplicarían. Cada corrida usa una carpeta limpia.
+	rm -rf "$out"
 	mkdir -p "$out"
 	suricata -c /etc/suricata/suricata.yaml -r "$pcap" -S /suricata/local.rules \
 		-l "$out" --runmode single -k none >"$out/run.log" 2>&1 || true

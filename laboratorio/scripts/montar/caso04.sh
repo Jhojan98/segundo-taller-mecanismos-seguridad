@@ -84,6 +84,10 @@ paso "6/6 · Alertas de Suricata sobre las tres capturas"
 suricata_pcap "$EVID/01_benigno.pcap" "$EVID/suricata_benigno" "Línea base benigna"
 suricata_pcap "$EVID/02_flash.pcap" "$EVID/suricata_flash" "Flash crowd"
 suricata_pcap "$EVID/03_flood.pcap" "$EVID/suricata_flood" "SYN flood"
+nota "La regla CU4 (200 SYN/5s) solo debe dispararse en el flood."
+nota "Si la línea base muestra alertas CU8, son de la regla de escaneo del"
+nota "Caso 8 (30 SYN/10s): una regla gruesa de otro caso. Es un falso"
+nota "positivo didáctico: el contexto y el umbral importan."
 
 resumen_evidencia "Caso 4"
 printf '\nLectura para la exposición:\n'

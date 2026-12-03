@@ -67,6 +67,8 @@ paso "4/4 · Métricas y alertas"
 python3 /scripts/montar/analisis.py cu7 \
 	"$EVID/01_baseline.pcap" "$EVID/02_sweep.pcap" "$EVID/03_tunnel.pcap" \
 	| tee "$EVID/04_metricas.txt"
+nota "El barrido muestra 80 capturas para 40 paquetes porque el puente"
+nota "virtual de Docker duplica la trama de difusión; el informe lo documenta."
 
 suricata_pcap "$EVID/01_baseline.pcap" "$EVID/suricata_baseline" "Ping legítimo"
 suricata_pcap "$EVID/02_sweep.pcap" "$EVID/suricata_sweep" "Barrido ICMP"

@@ -76,10 +76,11 @@ Desde la raíz del repositorio:
   bash laboratorio/scripts/montar/montar.sh todos      monta los diez, en orden
 
 Comandos:
-  up       levanta el laboratorio (víctima, XMPP y analista)
-  down     apaga el laboratorio
-  estado   muestra los contenedores del laboratorio
-  limpiar  borra las evidencias de montar/ (no toca las capturas del repo)
+  up          levanta el laboratorio (víctima, XMPP y analista)
+  down        apaga el laboratorio
+  estado      muestra los contenedores del laboratorio
+  reconstruir reconstruye las imágenes (si cambió un Dockerfile)
+  limpiar     borra las evidencias de montar/ (no toca las capturas del repo)
 
 Las evidencias quedan en:
   laboratorio/work/montar/CUxx/
@@ -103,12 +104,47 @@ hay_docker() {
 	fi
 }
 
-construir_analista() {
-	if docker image inspect lab-analyst >/dev/null 2>&1; then
-		return 0
+imagenes_listas() {
+	docker image inspect lab-analyst >/dev/null 2>&1 &&
+		docker image inspect taller2-lab-victim >/dev/null 2>&1
+}
+
+construir_imagenes() {
+	titulo "Construyendo las imágenes del laboratorio (solo la primera vez)"
+	compose build analyst victim
+}
+
+reconstruir() {
+	hay_docker || return 1
+	titulo "Reconstruyendo las imágenes del laboratorio"
+	compose build analyst victim
+	arriba
+}
+
+# El Caso 9 puede usar el access.log real de nginx para mostrar la convergencia
+# de fuentes (servidor web + IDS). Se copia del contenedor a work/ antes del caso.
+respaldar_nginx() {
+	mkdir -p "$RAIZ/laboratorio/work" 2>/dev/null || true
+	docker cp lab-victim:/var/log/nginx/access.log \
+		"$(ruta_host "$RAIZ/laboratorio/work/nginx_access.log")" >/dev/null 2>&1 || true
+}
+
+# El Caso 10 demuestra que el archivo MAM del servidor conserva el mensaje en
+# claro. Se copia el archivo real de Prosody a la carpeta de evidencias.
+respaldar_mam() {
+	local destino="$RAIZ/laboratorio/work/montar/CU10"
+	local destino_host
+	mkdir -p "$destino" 2>/dev/null || true
+	destino_host="$(ruta_host "$destino")"
+	docker cp "lab-xmpp-insecure:/var/lib/prosody/lab%2elocal/archive/alice.list" \
+		"$destino_host/08_mam_alice.list" >/dev/null 2>&1 || true
+	if [ -s "$destino/08_mam_alice.list" ]; then
+		docker exec lab-analyst sh -c \
+			'grep -a -o "HOLA-BOB[^<\"]*" /lab/montar/CU10/08_mam_alice.list | sort -u' \
+			>"$destino/08_mam_mensajes.txt" 2>/dev/null || true
+		printf '\n  MAM del servidor (mensajes en claro):\n'
+		sed 's/^/    /' "$destino/08_mam_mensajes.txt" 2>/dev/null || true
 	fi
-	titulo "Construyendo la imagen lab-analyst (solo la primera vez)"
-	docker build -t lab-analyst "$RAIZ_HOST/laboratorio/analyst"
 }
 
 esperar_victima() {
@@ -171,9 +207,13 @@ copiar_entrada() {
 
 arriba() {
 	hay_docker || return 1
-	construir_analista
+	if ! imagenes_listas; then
+		construir_imagenes
+	fi
 	titulo "Levantando el laboratorio aislado (172.28.50.0/24)"
-	compose up -d --build victim xmpp-insecure xmpp-secure analyst
+	# Sin --build: las imágenes solo se construyen la primera vez o con
+	# `montar.sh reconstruir`. Así el cambio entre casos es rápido en la demo.
+	compose up -d victim xmpp-insecure xmpp-secure analyst
 	esperar_victima
 	preparar_xmpp
 	copiar_entrada
@@ -197,6 +237,7 @@ limpiar() {
 	titulo "Borrando evidencias de montar/"
 	docker exec lab-analyst rm -rf /lab/montar /lab/entrada >/dev/null 2>&1 || true
 	rm -rf "$RAIZ/laboratorio/work/montar" "$RAIZ/laboratorio/work/entrada" 2>/dev/null || true
+	rm -f "$RAIZ/laboratorio/work/nginx_access.log" 2>/dev/null || true
 	echo "Listo. Las capturas originales del repositorio no se tocaron."
 }
 
@@ -218,7 +259,9 @@ ejecutar_caso() {
 	esac
 
 	arriba
-	titulo "CASO $n"
+	if [ "$n" = "9" ]; then
+		respaldar_nginx
+	fi
 	local script
 	script="$(printf '/scripts/montar/caso%02d.sh' "$n")"
 	if [ -t 0 ] && [ -t 1 ]; then
@@ -232,6 +275,9 @@ ejecutar_caso() {
 	if [ "$n" = "1" ] || [ "$n" = "4" ]; then
 		reiniciar_victima
 	fi
+	if [ "$n" = "10" ]; then
+		respaldar_mam
+	fi
 }
 
 menu() {
@@ -242,6 +288,7 @@ menu() {
 
   u) levantar el laboratorio      d) apagar
   e) estado                       l) limpiar evidencias
+  r) reconstruir imágenes
   q) salir
 EOF
 		printf '\nCaso o comando: '
@@ -256,6 +303,7 @@ EOF
 			d|D) abajo || true ;;
 			e|E) estado || true ;;
 			l|L) limpiar || true ;;
+			r|R) reconstruir || true ;;
 			'') ;;
 			*)
 				# Permite escribir varios casos separados por espacios.
@@ -294,6 +342,7 @@ main() {
 		up) arriba ;;
 		down) abajo ;;
 		estado) estado ;;
+		reconstruir|build) reconstruir ;;
 		limpiar) limpiar ;;
 		todos)
 			echo "Se ejecutarán los diez casos seguidos. Esto puede tardar varios minutos."

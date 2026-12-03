@@ -73,6 +73,11 @@ wait "$RPID" || true
 sleep 1
 detener_captura
 nota "Mensaje enviado: HOLA-BOB-MENSAJE-CONFIDENCIAL-2026"
+if grep -q "RECEIVED:" "$EVID/03_receptor.txt" 2>/dev/null; then
+	nota "Receptor confirmó: $(grep -o 'RECEIVED:.*' "$EVID/03_receptor.txt" | tail -1)"
+else
+	nota "AVISO: el receptor no confirmó el mensaje; revise 03_receptor.txt"
+fi
 
 paso "4/7 · Comparación de versiones TLS"
 : >"$EVID/04_tls_versions.txt"
@@ -103,7 +108,34 @@ for v in tls1 tls1_1 tls1_2 tls1_3; do
 		fi
 	} >>"$EVID/04_tls_versions.txt" 2>&1 || true
 done
-sed 's/^/  /' "$EVID/04_tls_versions.txt"
+nota "Resumen (rechazada = alerta 70; aceptada = TLS negociado):"
+python3 - "$EVID/04_tls_versions.txt" <<'PY' | tee "$EVID/04_resumen_versiones.txt"
+import re
+import sys
+
+texto = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+bloques = re.split(r"===== (DÉBIL|SEGURO) (tls1(?:_1|_2|_3)?) =====", texto)
+# bloques = ["", servidor, version, cuerpo, servidor, version, cuerpo, ...]
+datos = {}
+for i in range(1, len(bloques), 3):
+    servidor, version, cuerpo = bloques[i], bloques[i + 1], bloques[i + 2]
+    rechazada = ("alert protocol version" in cuerpo) or ("alert number 70" in cuerpo)
+    aceptada = ("New, TLS" in cuerpo) or re.search(r"Cipher is (?!\(NONE\)|0000)", cuerpo)
+    estado = "rechazada" if rechazada else "aceptada" if aceptada else "sin negociación"
+    datos[(servidor, version)] = estado
+
+versiones = ["tls1", "tls1_1", "tls1_2", "tls1_3"]
+print(f"  {'Servidor':10} " + " ".join(f"{v:10}" for v in versiones))
+for servidor in ("DÉBIL", "SEGURO"):
+    fila = " ".join(f"{datos.get((servidor, v), '?'):10}" for v in versiones)
+    print(f"  {servidor:10} {fila}")
+print("\n  Lectura: ambos servidores rechazan TLS 1.0 y 1.1 (alerta 70) y")
+print("  negocian TLS 1.2/1.3. La diferencia no es la versión: es el")
+print("  certificado (vencido/autofirmado vs CA local) y la configuración.")
+PY
+sed 's/^/  /' "$EVID/04_tls_versions.txt" | head -40
+nota "OJO: 'Verification: OK' en TLS 1.0/1.1 se refiere al certificado;"
+nota "la conexión igual se rechaza después con 'alert protocol version'."
 
 paso "5/7 · Intermediario controlado con certificado de atacante"
 pkill -f 's_server -accept 8443' 2>/dev/null || true
@@ -142,8 +174,12 @@ sed 's/^/  /' "$EVID/07_analisis.txt"
 
 resumen_evidencia "Caso 10"
 printf '\nLectura para la exposición:\n'
-printf '  · El servidor débil acepta versiones TLS antiguas y un certificado vencido.\n'
-printf '  · El servidor endurecido exige TLS moderno y valida la CA del laboratorio.\n'
-printf '  · Sin STARTTLS, el usuario y el mensaje viajan en claro y se leen en la captura.\n'
+printf '  · Ambos servidores rechazan TLS 1.0/1.1 y negocian TLS 1.2/1.3.\n'
+printf '    La debilidad del débil está en el certificado vencido/autofirmado,\n'
+printf '    la autenticación en claro, el MAM y la administración expuesta.\n'
+printf '  · El servidor endurecido valida la CA local y presenta un certificado vigente.\n'
+printf '  · Sin STARTTLS, usuario y mensaje viajan en claro y se leen en la captura.\n'
 printf '  · Con validación de certificado, el intermediario es rechazado.\n'
-printf '  · Mitigación: TLS 1.2+, certificados válidos, HSTS y validación estricta.\n'
+printf '  · El archivo MAM del servidor conserva el mensaje en claro: TLS no es E2EE.\n'
+printf '  · Mitigación: TLS 1.2+, certificados válidos, HSTS, validación estricta,\n'
+printf '    cifrado del archivo y evaluación de cifrado de extremo a extremo.\n'

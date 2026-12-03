@@ -133,11 +133,15 @@ def caso1(handshake, flood):
                             "tcp.flags.syn", "tcp.flags.ack", "tcp.flags.reset"])
     syn = sum(1 for r in hs if flag(r["tcp.flags.syn"]) and not flag(r["tcp.flags.ack"]))
     synack = sum(1 for r in hs if flag(r["tcp.flags.syn"]) and flag(r["tcp.flags.ack"]))
+    ack = sum(1 for r in hs if flag(r["tcp.flags.ack"]) and not flag(r["tcp.flags.syn"]))
     rst = sum(1 for r in hs if flag(r["tcp.flags.reset"]))
     print("\nHandshake capturado (tráfico propio del analista):")
-    print(f"  SYN={syn}  SYN/ACK={synack}  RST={rst}")
-    if syn and synack and rst == 0:
+    print(f"  SYN={syn}  SYN/ACK={synack}  ACK={ack}  RST={rst}")
+    if syn and synack and ack:
         print("  Lectura: handshake de tres vías completo (SYN → SYN/ACK → ACK).")
+        if rst:
+            print(f"  Nota: {rst} RST adicional(es); pueden ser de otra conexión y no")
+            print("  invalidan el handshake observado.")
     else:
         print("  Lectura: no se observó un handshake completo; repita la captura.")
 
