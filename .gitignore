@@ -24,3 +24,9 @@ preview_*.png
 
 # Documento base del taller (no se publica)
 SEGUNDO TALLER*.pdf
+
+# Evidencias generadas por el script maestro (se regeneran con montar.sh)
+laboratorio/work/montar/
+laboratorio/work/entrada/
+laboratorio/work/nginx_access.log
+laboratorio/work/nul

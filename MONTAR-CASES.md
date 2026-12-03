@@ -4,7 +4,13 @@ Guía completa: qué hace cada forma de montaje, **qué genera cada caso** (arch
 resultados) y dónde quedan las evidencias.
 
 **Requisito para los casos con Docker (1, 2, 4–10):** Docker Desktop abierto y corriendo.
-El Caso 3 se ejecuta en PowerShell del host y no necesita Docker.
+El Caso 3 tiene dos variantes: la del informe (PowerShell del host, sin Docker) y la del
+laboratorio (nmap contra la víctima Docker). Para la defensa se recomienda la del
+laboratorio; la del informe se conserva en la Opción C.
+
+> **Para la exposición:** la guía de defensa, preguntas probables y qué abrir en cada
+> caso está en [`GUIA-DEFENSA.md`](GUIA-DEFENSA.md). Este documento explica el montaje;
+> la guía explica cómo presentarlo.
 
 ```bash
 # Desde la raíz del repositorio:
@@ -34,7 +40,9 @@ bash laboratorio/scripts/montar/montar.sh            # menú interactivo
 bash laboratorio/scripts/montar/montar.sh up         # solo levantar el laboratorio
 bash laboratorio/scripts/montar/montar.sh estado     # ver contenedores
 bash laboratorio/scripts/montar/montar.sh down       # apagar el laboratorio
+bash laboratorio/scripts/montar/montar.sh reconstruir # reconstruir imágenes si cambió un Dockerfile
 bash laboratorio/scripts/montar/montar.sh limpiar    # borrar evidencias generadas
+bash laboratorio/scripts/montar/verificar.sh        # chequeo previo (Docker, imágenes, herramientas)
 ```
 
 ### Montar casos puntuales
@@ -58,29 +66,32 @@ MONTAR_SIN_PAUSA=1 bash laboratorio/scripts/montar/montar.sh todos
 ### Qué hace el script automáticamente (antes de cada caso)
 
 1. Verifica que Docker esté corriendo (si no, avisa).
-2. Construye la imagen `lab-analyst` si no existe (solo la primera vez).
+2. Construye las imágenes `lab-analyst` y `taller2-lab-victim` solo si no existen
+   (o si ejecuta `montar.sh reconstruir`). No reconstruye en cada caso.
 3. Levanta los contenedores: `lab-victim`, `lab-xmpp-insecure`, `lab-xmpp-secure`
    y `lab-analyst`. No levanta `lab-reflector`: el Caso 6 analiza las capturas
    que ya están en `Capturas PCAP/Originales/`.
 4. Espera a que la víctima responda.
 5. Registra los usuarios `alice`/`bob` en el XMPP inseguro (los necesita el Caso 10).
 6. Copia las capturas originales del repo al contenedor (`/lab/entrada/`).
-7. Ejecuta `casoXX.sh` dentro de `lab-analyst` y muestra las evidencias.
+7. Para el Caso 9 copia el `access.log` real de nginx a `laboratorio/work/`.
+8. Ejecuta `casoXX.sh` dentro de `lab-analyst` y muestra las evidencias.
+9. Para el Caso 10 copia el archivo MAM de Prosody a la carpeta de evidencias.
 
 ### Qué genera cada caso (resumen)
 
 | Caso | Qué genera | Archivos clave en `work/montar/CU01…CU10/` |
 |---|---|---|
 | 1 | Handshake normal + SYN flood en vivo + comparación con PCAP de referencia | `01_handshake.pcap`, `02_flood.pcap`, `00_linea_base.txt`, `04_metricas.txt` |
-| 2 | Copia las 3 PCAP del caso (baseline, túnel, ráfaga) y calcula métricas | `CU2_0*.pcap`, `01_metricas.txt`, muestras de qnames |
+| 2 | Copia las 3 PCAP del caso (baseline, túnel, ráfaga), calcula métricas y valida Suricata | `CU2_0*.pcap`, `01_metricas.txt`, `02_muestra_qnames.txt`, `03_muestra_rafaga.txt`, `suricata_*` |
 | 3 | Escaneo de servicios de la víctima + banners + headers HTTP | `01_nmap_servicios.txt`, `02_banners.txt`, `03_http_headers.txt` |
 | 4 | 3 escenarios en vivo: tráfico benigno, flash crowd, SYN flood | `01_benigno.pcap`, `02_flash.pcap`, `03_flood.pcap`, `04_metricas.txt`, `05_isolation_forest.txt`, carpetas `suricata_*` |
 | 5 | Copia la PCAP de referencia y verifica integridad SHA-256 + cuenta RST | `200722_tcp_anon.pcapng`, `01_integridad.txt`, `02_metricas.txt` |
-| 6 | Copia las 5 PCAP del reflector/víctima y calcula factores de amplificación | `CU6_0*.pcap`, `01_metricas.txt`, `02_tamanos_dns.txt`, `03_origenes_victima.txt` |
+| 6 | Copia las 5 PCAP del reflector/víctima, calcula factores de amplificación y valida Suricata | `CU6_0*.pcap`, `01_metricas.txt`, `02_tamanos_dns.txt`, `03_origenes_victima.txt`, `suricata_*` |
 | 7 | Ping normal + barrido ICMP + túnel ICMP, todo en vivo | `01_baseline.pcap`, `02_sweep.pcap`, `03_tunnel.pcap`, `04_metricas.txt`, `suricata_*` |
 | 8 | SYN scan + service scan + UDP scan contra la víctima | `01_syn_scan.pcap/.txt`, `02_service_scan.pcap/.txt`, `03_udp_scan.pcap/.txt`, `04_metricas.txt`, `suricata_*` |
 | 9 | Corre Suricata sobre PCAPs de otros casos, normaliza, deduplica, puntúa | `eve/*/eve.json`, `pipeline/alertas_enriquecidas.json`, `pipeline/prompt_llm_ejemplo.txt`, `pipeline/registro_validacion_humana.csv` |
-| 10 | 2 servidores XMPP (débil y endurecido), mensaje real, MITM simulado, texto en claro | `01_insecure.pcap`, `02_secure.pcap`, `03_message.pcap`, `06_plaintext.pcap`, `04_tls_versions.txt`, `05_mitm_*.txt`, `07_analisis.txt` |
+| 10 | 2 servidores XMPP (débil y endurecido), mensaje real, MITM simulado, texto en claro y MAM | `01_insecure.pcap`, `02_secure.pcap`, `03_message.pcap`, `06_plaintext.pcap`, `04_tls_versions.txt`, `04_resumen_versiones.txt`, `05_mitm_*.txt`, `07_analisis.txt`, `08_mam_*` |
 
 ---
 
@@ -163,6 +174,15 @@ tshark -r /captures/CU2_02_dns_tunnel.pcap -Y 'dns.flags.response==0' \
 tshark -r /captures/CU2_03_dns_burst.pcap -Y 'dns.flags.response==0' \
   -T fields -e dns.qry.name | awk '{print length($0)}' | sort -n | tail -1
 # Muestra: la ráfaga legítima tiene nombres cortos -> la frecuencia sola no distingue
+
+# Validación con Suricata (reglas 1002001, 1002002 y 1002003):
+for f in CU2_01_dns_baseline CU2_02_dns_tunnel CU2_03_dns_burst; do
+  rm -rf /tmp/$f
+  suricata -c /etc/suricata/suricata.yaml -r /captures/$f.pcap \
+    -S /suricata/local.rules -l /tmp/$f --runmode single -k none >/dev/null 2>&1
+  echo "$f: $(grep -c '"event_type":"alert"' /tmp/$f/eve.json) alertas"
+done
+# Muestra: base 0 | túnel 82 | ráfaga 1 (1002003 por frecuencia = falso positivo)
 ```
 
 **Caso 3 — Servicios heredados (Windows, sin Docker)**
@@ -181,6 +201,17 @@ Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 5
 # Muestra: eventos de login fallido (4625); vacío = sin intentos en la muestra
 ```
 
+Variante Docker (la que ejecuta `montar.sh 3`), útil para la defensa porque no
+depende de la configuración del equipo:
+
+```bash
+docker exec -it lab-analyst nmap -sT -sV -Pn -n --version-light \
+  -p 21,22,23,80,443,4444,8080 172.28.50.20
+docker exec -it lab-analyst curl -sS -D - -o /dev/null http://172.28.50.20/
+# Muestra: 21 FTP, 22 OpenSSH 9.7, 23 Telnet, 80 nginx, 4444 LAB-SVC, 8080 LabHTTP
+#          443 cerrado y cabeceras HTTP sin TLS
+```
+
 **Caso 4 — IA / Isolation Forest**
 
 ```bash
@@ -193,7 +224,8 @@ python3 -m json.tool /lab/cu4/metricas.json | head -40
 
 # Si tu equipo (host) tiene las librerías instaladas, el modelo se puede
 # ejecutar fuera del contenedor:
-#   python3 laboratorio/scripts/analyze_cu4.py --demo --out laboratorio/work/prueba_cu4
+#   python -m pip install -r laboratorio/scripts/requirements-ml.txt
+#   python laboratorio/scripts/analyze_cu4.py --demo --out laboratorio/work/prueba_cu4
 ```
 
 **Caso 5 — TCP RST**
@@ -224,6 +256,15 @@ tshark -r /captures/CU6_03_ntp_monlist.pcap -Y 'ntp.flags.mode==7' \
 
 python3 /scripts/analyze_cu6.py
 # Genera: factores de amplificación por protocolo (DNS 34.7x, NTP 5.1x, SSDP 10.4x)
+
+# Validación con Suricata (1006001 respuesta DNS grande, 1006002 monlist, 1006003 SSDP):
+for f in CU6_01_udp_baseline CU6_02_dns_amplification CU6_03_ntp_monlist CU6_04_ssdp_mssearch; do
+  rm -rf /tmp/$f
+  suricata -c /etc/suricata/suricata.yaml -r /captures/$f.pcap \
+    -S /suricata/local.rules -l /tmp/$f --runmode single -k none >/dev/null 2>&1
+  echo "$f: $(grep -c '"event_type":"alert"' /tmp/$f/eve.json) alertas"
+done
+# Muestra: base 0 | DNS 8 | NTP 40 | SSDP 2
 ```
 
 **Caso 7 — ICMP**
@@ -300,6 +341,11 @@ printf '' | openssl s_client -connect 172.28.50.30:5222 -starttls xmpp \
 printf '' | openssl s_client -connect 172.28.50.31:5222 -starttls xmpp \
   -name lab.local -servername lab.local -CAfile /certs/ca.crt -verify_return_error
 # Muestra: certificado válido con la CA local y "Verify return code: 0 (ok)".
+#
+# Versiones: ambos servidores rechazan TLS 1.0/1.1 con "alert protocol version"
+# (alerta 70) y negocian TLS 1.2/1.3. La diferencia NO es la versión: es el
+# certificado vencido/autofirmado, la autenticación en claro, el MAM y la
+# administración expuesta del servidor débil.
 ```
 
 ---
@@ -309,15 +355,15 @@ printf '' | openssl s_client -connect 172.28.50.31:5222 -starttls xmpp \
 | Caso | Tema | ¿Genera tráfico? | Script de montaje | Qué genera | Análisis |
 |---|---|---|---|---|---|
 | 1 | SYN Flood / handshake | Sí (en vivo) + referencia | `caso01.sh` | 2 PCAP + métricas | `tshark` + `analisis.py cu1` |
-| 2 | Túnel DNS | Usa PCAPs existentes | `caso02.sh` | Copia 3 PCAP + métricas | `analisis.py cu2` |
+| 2 | Túnel DNS | Usa PCAPs existentes | `caso02.sh` | Copia 3 PCAP + métricas + Suricata | `analisis.py cu2` + reglas 1002001/2/3 |
 | 3 | Servicios heredados | No (escanea víctima) | `caso03.sh` | nmap + banners + headers | `nmap`/`curl` |
 | 4 | IA / Isolation Forest | Sí (3 escenarios) | `caso04.sh` | 3 PCAP + métricas + IF | `analisis.py cu4` + `analyze_cu4.py` |
 | 5 | TCP RST | No (captura referencia) | `caso05.sh` | PCAP + hash + métricas | `analisis.py cu5` |
-| 6 | Amplificación UDP | Usa PCAPs del reflector | `caso06.sh` | 5 PCAP + métricas | `analisis.py cu6` + `analyze_cu6.py` |
+| 6 | Amplificación UDP | Usa PCAPs del reflector | `caso06.sh` | 5 PCAP + métricas + Suricata | `analisis.py cu6` + reglas 1006001/2/3 |
 | 7 | ICMP | Sí (3 escenarios) | `caso07.sh` | 3 PCAP + métricas + Suricata | `analisis.py cu7` |
 | 8 | Escaneo puertos | Sí (3 escaneos) | `caso08.sh` | 3 PCAP + nmap output + métricas | `analisis.py cu8` |
-| 9 | SIEM / correlación | No (pipeline) | `caso09.sh` | eve.json + alertas enriquecidas + prompt | `analyze_cu9.py` |
-| 10 | XMPP / TLS | Sí (2 servidores + MITM) | `caso10.sh` | 4 PCAP + s_client + análisis | `analyze_cu10.py` |
+| 9 | SIEM / correlación | No (pipeline) | `caso09.sh` | eve.json + alertas enriquecidas + prompt | `analyze_cu9.py` (top 93.6 ALTA) |
+| 10 | XMPP / TLS | Sí (2 servidores + MITM) | `caso10.sh` | 4 PCAP + s_client + MAM + análisis | `analyze_cu10.py` |
 
 ---
 
@@ -332,11 +378,18 @@ printf '' | openssl s_client -connect 172.28.50.31:5222 -starttls xmpp \
   rápido y seguro; `run_case6.sh` solo si quieres volver a generar el tráfico.
 
 - **El Caso 9 no genera tráfico nuevo**: corre Suricata sobre PCAPs de otros
-  casos (CU7, CU8, CU4), normaliza y deduplica las alertas, agrupa por
+  casos (CU7, CU8, CU4 y CU10), normaliza y deduplica las alertas, agrupa por
   host/ventana de 120s, calcula un puntaje explicable (severidad + convergencia
   de fuentes + firmas + volumen + anomalía ML + criticidad) y genera un prompt
   anonimizado para LLM + un CSV de validación humana. **No llama a ningún LLM
-  ni ejecuta bloqueos.**
+  ni ejecuta bloqueos.** Para la cifra exacta del informe usa los **EVE
+  archivados** de `laboratorio/work/suricata_final/` y `work/suricata_cu4/`:
+  la captura `CU8_01` de `laboratorio/captures/` se recapturó a las 16:58 y la
+  del informe es de las 16:47, así que mezclarlas cambia la ventana. El paso 1
+  del script valida las reglas en vivo; el paso 3 reproduce **93.6, ALTA** con
+  `--anomaly-hosts 172.28.50.20`. La séptima alerta del informe (81.6) usó el
+  `access.log` original de nginx, que no se conservó; el JSON con las 7 alertas
+  está en `laboratorio/work/cu9/alertas_enriquecidas.json`.
 
 - **`analisis.py`** es el módulo compartido que calcula las métricas de los
   casos 1, 2, 4, 5, 6, 7 y 8 a partir de las PCAP (ventanas de tráfico,
@@ -345,8 +398,8 @@ printf '' | openssl s_client -connect 172.28.50.31:5222 -starttls xmpp \
 
 - **`suricata_pcap()`** (en `_comun.sh`) reprocesa cada PCAP con las reglas de
   `laboratorio/suricata/local.rules` y muestra cuántas alertas genera cada una.
-  Los casos 4, 7, 8, 9 y 10 la usan; los casos 2 y 6 tienen reglas *propuestas* en
-  el informe pero no están en `local.rules`.
+  Los casos 2, 4, 6, 7, 8, 9 y 10 la usan. Las reglas DNS (1002001/2/3) y UDP
+  (1006001/2/3) sí están en `local.rules` y se validan en los casos 2 y 6.
 
 - **Si Docker Desktop se cierra a mitad de la demo:** vuelve a abrirlo, espera a
   que `docker info` responda y ejecuta `bash laboratorio/scripts/montar/montar.sh up`.

@@ -58,12 +58,18 @@ El laboratorio se ejecuta en una red Docker aislada (`172.28.50.0/24`, opción `
 - `laboratorio/evidencias_sha256.txt`: manifiesto de integridad de las capturas.
 - `Capturas PCAP/`: capturas originales y de trabajo.
 
+Para la exposición: [`GUIA-DEFENSA.md`](GUIA-DEFENSA.md) explica qué abrir, qué
+decir y qué responder en cada caso; [`MONTAR-CASES.md`](MONTAR-CASES.md) explica
+cómo levantar el laboratorio y ejecutar los scripts.
+
 Las reglas de Suricata se validaron con la versión 7.0.7 sobre las capturas del laboratorio. La regla de correlación de Wazuh del Caso 9 quedó documentada como propuesta, sin despliegue ni validación. Ninguna prueba se dirigió a redes institucionales, direcciones de terceros ni servicios en producción.
 
 ## Requisitos
 
 - TeX Live 2026 o MiKTeX con `pdflatex`, `latexmk` y `biber`.
 - Paquetes de LaTeX: `apa7`, `biblatex-apa`, `newtx`, `tcolorbox`, `booktabs`, `tabularx`, `enumitem`, `makecell`, `pdflscape`, `colortbl`, `microtype`.
+- Para el laboratorio: Docker Desktop, Git Bash y, opcionalmente, Wireshark para abrir las PCAP.
+- Para recalcular el Caso 4 fuera del contenedor: `laboratorio/scripts/requirements-ml.txt` (numpy, pandas, scikit-learn, matplotlib).
 - Para la Parte II: Docker con Compose y un token de bot de Telegram (ver `Bot/README.md`).
 
 El informe también se puede compilar en Overleaf seleccionando pdfLaTeX y Biber.
