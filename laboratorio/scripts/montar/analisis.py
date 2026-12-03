@@ -440,7 +440,8 @@ def caso7(baseline, sweep, tunnel):
 # --------------------------------------------------------------------- Caso 8
 def _metricas_tcp_scan(pcap, etiqueta):
     filas = tshark(pcap, ["frame.time_relative", "ip.src", "ip.dst",
-                          "tcp.dstport", "tcp.flags.syn", "tcp.flags.ack",
+                          "tcp.srcport", "tcp.dstport",
+                          "tcp.flags.syn", "tcp.flags.ack",
                           "tcp.flags.reset"], filtro="tcp")
     propios = [r for r in filas if r["ip.src"] == "172.28.50.10"]
     syn = [r for r in propios if flag(r["tcp.flags.syn"]) and not flag(r["tcp.flags.ack"])]
@@ -456,7 +457,10 @@ def _metricas_tcp_scan(pcap, etiqueta):
         "synack": len(synack),
         "rst": len(rst),
         "puertos": len(puertos),
-        "abiertos": len(set(r["tcp.dstport"] for r in synack)),
+        # En un SYN/ACK el puerto del servicio viaja como origen; usar
+        # tcp.dstport contaria los puertos efimeros del cliente y daria
+        # un numero inflado de "abiertos".
+        "abiertos": len(set(r["tcp.srcport"] for r in synack)),
     }
 
 
