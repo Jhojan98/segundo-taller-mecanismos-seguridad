@@ -62,6 +62,21 @@ Para la exposición: [`GUIA-DEFENSA.md`](GUIA-DEFENSA.md) explica qué abrir, qu
 decir y qué responder en cada caso; [`MONTAR-CASES.md`](MONTAR-CASES.md) explica
 cómo levantar el laboratorio y ejecutar los scripts.
 
+### Guías paso a paso para la defensa
+
+| Caso | Guía |
+|---|---|
+| 1 | [SYN Flood y establecimiento TCP](guias/GUIA-CASO1-EN-VIVO.md) |
+| 2 | [Detección de túnel DNS](guias/GUIA-CASO2-EN-VIVO.md) |
+| 3 | [Servicios heredados y exposición local](guias/GUIA-CASO3-EN-VIVO.md) |
+| 4 | [Detección de anomalías con Isolation Forest](guias/GUIA-CASO4-EN-VIVO.md) |
+| 5 | [TCP RST y cierre de sesiones](guias/GUIA-CASO5-EN-VIVO.md) |
+| 6 | [Reflexión y amplificación UDP](guias/GUIA-CASO6-EN-VIVO.md) |
+| 7 | [Barrido ICMP y payload atípico](guias/GUIA-CASO7-EN-VIVO.md) |
+| 8 | [Lectura de un escaneo de puertos](guias/GUIA-CASO8-EN-VIVO.md) |
+| 9 | [Correlación de alertas con Suricata en vivo](guias/GUIA-CASO9-EN-VIVO.md) |
+| 10 | [XMPP, STARTTLS, certificados y cifrado](guias/GUIA-CASO10-EN-VIVO.md) |
+
 Las reglas de Suricata se validaron con la versión 7.0.7 sobre las capturas del laboratorio. La regla de correlación de Wazuh del Caso 9 quedó documentada como propuesta, sin despliegue ni validación. Ninguna prueba se dirigió a redes institucionales, direcciones de terceros ni servicios en producción.
 
 ## Requisitos
